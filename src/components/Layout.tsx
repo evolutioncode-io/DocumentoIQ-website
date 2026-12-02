@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
@@ -9,6 +9,8 @@ import logoBlack from '../assets/logos/documentoiq-logo.svg'
 import logoWhite from '../assets/logos/documentoiq-logo-white.svg'
 
 const baseNavLinkClasses = 'text-body hover:text-[color:var(--color-accent-500)] font-medium transition-colors cursor-pointer'
+
+const footerLinkClasses = 'inline-block py-1.5 text-white/75 hover:text-white transition-colors'
 
 const mobileNavLinkClasses =
   'block text-body hover:text-[color:var(--color-accent-500)] font-medium transition-colors py-2'
@@ -21,10 +23,13 @@ function Layout() {
   const { t } = useTranslation('common')
   const { getLocalizedRoute } = useLanguage()
 
-  useEffect(() => {
+  // Close the mobile menu when the route changes (state reset during render).
+  const [menuPath, setMenuPath] = useState(location.pathname)
+  if (menuPath !== location.pathname) {
+    setMenuPath(location.pathname)
     setMobileMenuOpen(false)
     setMobileSpecializationsOpen(false)
-  }, [location.pathname])
+  }
 
   const year = new Date().getFullYear()
 
@@ -232,25 +237,25 @@ function Layout() {
             </div>
 
             <div>
-              <h4 className="font-bold text-lg mb-4">{t('footer.product')}</h4>
-              <ul className="space-y-3">
+              <h2 className="font-bold text-lg mb-4">{t('footer.product')}</h2>
+              <ul className="space-y-1">
                 <li>
-                  <NavLink to={getLocalizedRoute('product')} className={baseNavLinkClasses}>
+                  <NavLink to={getLocalizedRoute('product')} className={footerLinkClasses}>
                     {t('footer.howItWorks')}
                   </NavLink>
                 </li>
                 <li>
-                  <NavLink to={getLocalizedRoute('useCases')} className={baseNavLinkClasses}>
+                  <NavLink to={getLocalizedRoute('useCases')} className={footerLinkClasses}>
                     {t('footer.useCases')}
                   </NavLink>
                 </li>
                 <li>
-                  <NavLink to={getLocalizedRoute('security')} className={baseNavLinkClasses}>
+                  <NavLink to={getLocalizedRoute('security')} className={footerLinkClasses}>
                     {t('footer.security')}
                   </NavLink>
                 </li>
                 <li>
-                  <NavLink to={getLocalizedRoute('plans')} className={baseNavLinkClasses}>
+                  <NavLink to={getLocalizedRoute('plans')} className={footerLinkClasses}>
                     {t('nav.pricing')}
                   </NavLink>
                 </li>
@@ -259,25 +264,25 @@ function Layout() {
             </div>
 
             <div>
-              <h4 className="font-bold text-lg mb-4">{t('footer.company')}</h4>
-              <ul className="space-y-3">
+              <h2 className="font-bold text-lg mb-4">{t('footer.company')}</h2>
+              <ul className="space-y-1">
                 <li>
-                  <NavLink to={getLocalizedRoute('about')} className={baseNavLinkClasses}>
+                  <NavLink to={getLocalizedRoute('about')} className={footerLinkClasses}>
                     {t('footer.about')}
                   </NavLink>
                 </li>
                 <li>
-                  <NavLink to={getLocalizedRoute('blog')} className={baseNavLinkClasses}>
+                  <NavLink to={getLocalizedRoute('blog')} className={footerLinkClasses}>
                     {t('footer.blog')}
                   </NavLink>
                 </li>
                 <li>
-                  <NavLink to={getLocalizedRoute('contact')} className={baseNavLinkClasses}>
+                  <NavLink to={getLocalizedRoute('contact')} className={footerLinkClasses}>
                     {t('footer.contact')}
                   </NavLink>
                 </li>
                 <li>
-                  <NavLink to={getLocalizedRoute('partners')} className={baseNavLinkClasses}>
+                  <NavLink to={getLocalizedRoute('partners')} className={footerLinkClasses}>
                     {t('nav.partners')}
                   </NavLink>
                 </li>
@@ -286,20 +291,20 @@ function Layout() {
             </div>
 
             <div>
-              <h4 className="font-bold text-lg mb-4">{t('footer.legal')}</h4>
-              <ul className="space-y-3">
+              <h2 className="font-bold text-lg mb-4">{t('footer.legal')}</h2>
+              <ul className="space-y-1">
                 <li>
-                  <Link to={getLocalizedRoute('privacy')} className="text-white/75 hover:text-white transition-colors">
+                  <Link to={getLocalizedRoute('privacy')} className={footerLinkClasses}>
                     {t('footer.privacy')}
                   </Link>
                 </li>
                 <li>
-                  <Link to={getLocalizedRoute('terms')} className="text-white/75 hover:text-white transition-colors">
+                  <Link to={getLocalizedRoute('terms')} className={footerLinkClasses}>
                     {t('footer.terms')}
                   </Link>
                 </li>
                 <li>
-                  <Link to={getLocalizedRoute('cookies')} className="text-white/75 hover:text-white transition-colors">
+                  <Link to={getLocalizedRoute('cookies')} className={footerLinkClasses}>
                     {t('footer.cookies')}
                   </Link>
                 </li>

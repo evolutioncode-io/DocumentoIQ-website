@@ -55,17 +55,19 @@ export function LanguageSelector() {
         id="language-selector-btn"
         onClick={() => setIsOpen((prev) => !prev)}
         className="flex items-center gap-2 bg-transparent border border-[color:var(--color-neutral-400)] rounded-lg px-3 py-1.5 text-sm font-medium text-body hover:border-[color:var(--color-accent-500)] hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[color:var(--color-accent-500)] focus:border-transparent cursor-pointer transition-colors"
-        aria-label="Select language"
+        aria-label={`${current.short} - ${current.label}`}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
       >
         <img
           src={current.flag}
           alt=""
+          width={20}
+          height={15}
           className="w-5 h-auto rounded-sm object-cover"
           aria-hidden="true"
         />
-        <span style={{ opacity: 0.7 }}>{current.short}</span>
+        <span>{current.short}</span>
         <svg
           className={`w-3.5 h-3.5 text-body transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
           fill="none"
@@ -106,6 +108,8 @@ export function LanguageSelector() {
                 <img
                   src={config.flag}
                   alt=""
+                  width={20}
+                  height={15}
                   className="w-5 h-auto rounded-sm object-cover"
                   aria-hidden="true"
                 />

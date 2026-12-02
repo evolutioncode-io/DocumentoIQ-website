@@ -22,7 +22,7 @@ function LocalizedRoutes() {
     if (pathLang !== currentNormalized) {
       i18n.changeLanguage(pathLang)
     }
-  }, [location.pathname])
+  }, [location.pathname, i18n])
 
   return <Outlet />
 }

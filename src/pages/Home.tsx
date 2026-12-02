@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
+import { SITE_URL } from '../routes'
 import { usePageMetadata } from '../hooks/usePageMetadata'
+import YouTubeFacade from '../components/YouTubeFacade'
 import { useLanguage } from '../hooks/useLanguage'
 
 function Home() {
@@ -12,6 +14,17 @@ function Home() {
     titleKey: 'home.title',
     descriptionKey: 'home.description',
     namespace: 'meta',
+    structuredData: [
+      {
+        '@type': 'SoftwareApplication',
+        name: 'DocumentoIQ',
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Web',
+        url: `${SITE_URL}/`,
+        description: t('hero.subtitle', { defaultValue: '' }) || undefined,
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+    ],
   })
 
   return (
@@ -33,16 +46,12 @@ function Home() {
               {t('hero.subtitle')}
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4 mb-12">
-              <Link to={getLocalizedRoute('contact')}>
-                <button className="btn-primary px-8 py-4 shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200 font-semibold text-lg">
+              <Link to={getLocalizedRoute('contact')} className="inline-block text-center btn-primary px-8 py-4 shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200 font-semibold text-lg">
                   {t('hero.ctaPrimary')}
-                </button>
-              </Link>
-              <Link to={getLocalizedRoute('useCases')}>
-                <button className=" btn-primary px-8 py-4 shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200 font-semibold text-lg">
+                </Link>
+              <Link to={getLocalizedRoute('useCases')} className="inline-block text-center  btn-primary px-8 py-4 shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200 font-semibold text-lg">
                   {t('hero.ctaSecondary')}
-                </button>
-              </Link>
+                </Link>
             </div>
 
             <div className="flex flex-wrap justify-center gap-8 text-sm text-body">
@@ -89,15 +98,8 @@ function Home() {
           
           {/* YouTube Video Embed */}
           <div className="mx-auto max-w-3xl">
-            <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
-              <iframe
-                className="absolute top-0 left-0 w-full h-full rounded-2xl shadow-2xl"
-                src={t('whatIs.videoUrl')}
-                title="DocumentoIQ Demo"
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
+            <div className="relative w-full aspect-video">
+              <YouTubeFacade embedUrl={t('whatIs.videoUrl')} title={t('whatIs.title')} />
             </div>
           </div>
         </div>
@@ -167,18 +169,16 @@ function Home() {
                 </svg>
               </div>
 
-              <h4 className="font-bold text-2xl mb-3 text-heading">
+              <h3 className="font-bold text-2xl mb-3 text-heading">
                 {useCase.title}
-              </h4>
+              </h3>
 
               <p className="text-body mb-4 leading-relaxed">
                 {useCase.description}
               </p>
 
-              <Link to={getLocalizedRoute(useCase.route)}>
-                <button className={`mt-6 font-semibold transition-colors ${useCase.linkColor}`}>
-                  {useCase.cta}
-                </button>
+              <Link to={getLocalizedRoute(useCase.route)} className={`inline-block mt-6 py-1 font-semibold transition-colors ${useCase.linkColor}`}>
+                {useCase.cta}
               </Link>
             </div>
           ))}
@@ -223,7 +223,7 @@ function Home() {
                   {item.step}
                 </div>
                 <div className="card-surface card-hover-blue border-2 border-[color:var(--color-neutral-400)] p-8 rounded-2xl cursor-pointer">
-                  <h4 className="font-bold text-xl mb-3 text-heading">{item.title}</h4>
+                  <h3 className="font-bold text-xl mb-3 text-heading">{item.title}</h3>
                   <p className="text-body leading-relaxed">
                     {item.description.split(/(OCR avanzado\*?|advanced OCR\*?|OCR avançado\*?)/gi).map((part: string, i: number) => {
                       const lowerPart = part.toLowerCase();
@@ -404,7 +404,7 @@ function Home() {
                   </th>
                   <th className="w-1/2 px-6 py-5 text-xl font-bold border-l border-white/20">
                     {t('comparison.documentoiq.title')}
-                    <span className="block mt-1 text-sm font-medium italic text-[color:var(--color-warning)]">{t('comparison.documentoiq.subtitle')}</span>
+                    <span className="block mt-1 text-sm font-medium italic text-[color:var(--color-accent-300)]">{t('comparison.documentoiq.subtitle')}</span>
                   </th>
                 </tr>
               </thead>
@@ -496,16 +496,12 @@ function Home() {
             {t('cta.subtitle')}
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <Link to={getLocalizedRoute('contact')}>
-              <button className="bg-[#12263F] text-white px-10 py-5 rounded-xl shadow-2xl hover:shadow-3xl transform hover:-translate-y-1 transition-all duration-200 font-bold text-lg">
+            <Link to={getLocalizedRoute('contact')} className="inline-block text-center bg-[#12263F] text-white px-10 py-5 rounded-xl shadow-2xl hover:shadow-3xl transform hover:-translate-y-1 transition-all duration-200 font-bold text-lg">
                 {t('cta.buttonDemo')}
-              </button>
-            </Link>
-            <Link to={getLocalizedRoute('product')}>
-              <button className="bg-transparent text-black border-2 border-[#12263F] px-10 py-5 rounded-xl hover:bg-[#12263F] hover:text-white transform hover:-translate-y-1 transition-all duration-200 font-bold text-lg">
+              </Link>
+            <Link to={getLocalizedRoute('product')} className="inline-block text-center bg-transparent text-black border-2 border-[#12263F] px-10 py-5 rounded-xl hover:bg-[#12263F] hover:text-white transform hover:-translate-y-1 transition-all duration-200 font-bold text-lg">
                 {t('cta.buttonStart')}
-              </button>
-            </Link>
+              </Link>
           </div>
           <p className="mt-6 text-black text-sm">{t('cta.microcopy')}</p>
         </div>

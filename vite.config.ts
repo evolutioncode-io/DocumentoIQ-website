@@ -7,7 +7,7 @@ import { dirname, resolve } from 'path'
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
@@ -23,24 +23,22 @@ export default defineConfig({
     strictPort: true,
   },
   build: {
-    // Enable code splitting for better performance
+    // manifest.json lets scripts/prerender.mjs add <link rel="modulepreload">
+    // for the chunk of each prerendered page.
+    manifest: !isSsrBuild,
     rollupOptions: {
       output: {
-        manualChunks: {
-          vendor: ['react', 'react-dom', 'react-router-dom'],
-          i18n: ['i18next', 'react-i18next', 'i18next-browser-languagedetector'],
-        },
+        manualChunks: isSsrBuild
+          ? undefined
+          : {
+              vendor: ['react', 'react-dom', 'react-router-dom'],
+            },
       },
     },
-    // Optimize chunk size warnings
-    chunkSizeWarningLimit: 1000,
-    // Enable minification (using esbuild - faster and built-in)
-    minify: 'esbuild',
-    // Remove console.logs in production via esbuild
     target: 'es2020',
   },
   // Performance optimizations
   optimizeDeps: {
     include: ['react', 'react-dom', 'react-router-dom', 'i18next', 'react-i18next'],
   },
-})
+}))

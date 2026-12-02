@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { usePageMetadata } from '../hooks/usePageMetadata'
+import { faqJsonLd, usePageMetadata } from '../hooks/usePageMetadata'
 import { useLanguage } from '../hooks/useLanguage'
 
 const ShieldCheckIcon = () => (
@@ -35,6 +35,7 @@ function Security() {
     titleKey: 'security.title',
     descriptionKey: 'security.description',
     namespace: 'meta',
+    structuredData: faqJsonLd(t('faq.items', { returnObjects: true }) as Array<{ question: string; answer: string }>),
   })
 
   return (
@@ -75,7 +76,7 @@ function Security() {
               {t('infrastructure.description')}
             </p>
             <div className="space-y-4">
-              <h4 className="font-bold text-heading">{t('infrastructure.benefits.title')}</h4>
+              <h3 className="font-bold text-heading">{t('infrastructure.benefits.title')}</h3>
               {(t('infrastructure.benefits.items', { returnObjects: true }) as string[] || []).map((item: string, i: number) => (
                 <div key={i} className="flex items-start gap-3">
                   <svg className="w-6 h-6 text-[color:var(--color-success)] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
@@ -87,7 +88,7 @@ function Security() {
             </div>
           </div>
           <div className="bg-surface-muted p-8 rounded-3xl border-2 border-ui shadow-xl">
-            <h4 className="text-xl font-bold mb-8 text-center text-heading">{t('infrastructure.certifications.title')}</h4>
+            <h3 className="text-xl font-bold mb-8 text-center text-heading">{t('infrastructure.certifications.title')}</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {(t('infrastructure.certifications.items', { returnObjects: true }) as string[] || []).map((cert: string, i: number) => (
                 <div key={i} className="bg-white p-6 rounded-2xl border border-ui flex items-center justify-center text-center shadow-sm hover:shadow-md transition-shadow">
@@ -112,17 +113,17 @@ function Security() {
 
           <div className="grid md:grid-cols-3 gap-8">
             <div className="card-surface p-8 rounded-2xl border border-ui shadow-lg">
-              <h4 className="text-xl font-bold mb-4 text-heading">{t('protection.transit.title')}</h4>
+              <h3 className="text-xl font-bold mb-4 text-heading">{t('protection.transit.title')}</h3>
               <p className="text-body mb-6">{t('protection.transit.description')}</p>
               <p className="inline-block text-sm font-semibold text-heading bg-app/70 px-3 py-2 rounded-lg">{t('protection.transit.detail')}</p>
             </div>
             <div className="card-surface p-8 rounded-2xl border border-ui shadow-lg">
-              <h4 className="text-xl font-bold mb-4 text-heading">{t('protection.rest.title')}</h4>
+              <h3 className="text-xl font-bold mb-4 text-heading">{t('protection.rest.title')}</h3>
               <p className="text-body leading-relaxed mb-6">{t('protection.rest.description')}</p>
               <p className="inline-block text-sm font-semibold text-heading bg-app/70 px-3 py-2 rounded-lg">{t('protection.rest.detail')}</p>
             </div>
             <div className="card-surface p-8 rounded-2xl border border-ui shadow-lg">
-              <h4 className="text-xl font-bold mb-4 text-heading">{t('protection.signedUrls.title')}</h4>
+              <h3 className="text-xl font-bold mb-4 text-heading">{t('protection.signedUrls.title')}</h3>
               <p className="text-body leading-relaxed mb-6">{t('protection.signedUrls.description')}</p>
               <p className="inline-block text-sm font-semibold text-heading bg-app/70 px-3 py-2 rounded-lg">{t('protection.signedUrls.detail')}</p>
             </div>
@@ -149,7 +150,7 @@ function Security() {
             { key: 'audit' },
           ].map((item) => (
             <div key={item.key} className="p-6 bg-white rounded-2xl border-2 border-ui hover:border-[#1D5FB8] transition-colors shadow-sm">
-              <h4 className="font-bold text-heading mb-3">{t(`access.${item.key}.title`)}</h4>
+              <h3 className="font-bold text-heading mb-3">{t(`access.${item.key}.title`)}</h3>
               <p className="text-sm text-body leading-relaxed">{t(`access.${item.key}.description`)}</p>
             </div>
           ))}
@@ -178,7 +179,7 @@ function Security() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-white/10">
-                    {(t('ai.providers.items', { returnObjects: true }) as any[] || []).map((item: any, i: number) => (
+                    {(t('ai.providers.items', { returnObjects: true }) as Record<string, string>[] || []).map((item: Record<string, string>, i: number) => (
                       <tr key={i} className="hover:bg-white/5 transition-colors">
                         <td className="p-4 font-semibold">{item.technology}</td>
                         <td className="p-4 text-white/80">{item.purpose}</td>
@@ -190,11 +191,11 @@ function Security() {
             </div>
             <div className="space-y-8">
               <div className="bg-[#1D5FB8] text-white p-6 rounded-2xl">
-                <h4 className="font-bold mb-2">{t('ai.important.title')}</h4>
+                <h3 className="font-bold mb-2">{t('ai.important.title')}</h3>
                 <p className="text-sm font-medium leading-relaxed">{t('ai.important.description')}</p>
               </div>
               <div>
-                <h4 className="font-bold mb-4">{t('ai.measures.title')}</h4>
+                <h3 className="font-bold mb-4">{t('ai.measures.title')}</h3>
                 <ul className="grid grid-cols-1 gap-2">
                   {(t('ai.measures.items', { returnObjects: true }) as string[] || []).map((item: string, i: number) => (
                     <li key={i} className="flex items-center gap-2 text-sm text-white/80">
@@ -216,9 +217,9 @@ function Security() {
       <section className="py-20 max-w-4xl mx-auto px-6">
         <h2 className="text-4xl font-bold mb-12 text-center text-heading">{t('faq.title')}</h2>
         <div className="space-y-6">
-          {(t('faq.items', { returnObjects: true }) as any[] || []).map((item: any, i: number) => (
+          {(t('faq.items', { returnObjects: true }) as Record<string, string>[] || []).map((item: Record<string, string>, i: number) => (
             <div key={i} className="p-6 bg-white rounded-2xl border-2 border-ui shadow-sm">
-              <h4 className="font-bold text-lg mb-3 text-heading">{item.question}</h4>
+              <h3 className="font-bold text-lg mb-3 text-heading">{item.question}</h3>
               <p className="text-body leading-relaxed">{item.answer}</p>
             </div>
           ))}
@@ -233,11 +234,9 @@ function Security() {
             {t('cta.description')}
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <Link to={getLocalizedRoute('contact')}>
-              <button className="bg-[#12263F] text-white px-10 py-5 rounded-xl shadow-2xl hover:shadow-3xl transform hover:-translate-y-1 transition-all duration-200 font-bold text-lg">
+            <Link to={getLocalizedRoute('contact')} className="inline-block text-center bg-[#12263F] text-white px-10 py-5 rounded-xl shadow-2xl hover:shadow-3xl transform hover:-translate-y-1 transition-all duration-200 font-bold text-lg">
                 {t('cta.primaryButton')}
-              </button>
-            </Link>
+              </Link>
             <a href="https://meetings.hubspot.com/hpensado3" target="_blank" rel="noopener noreferrer">
               <button className="bg-transparent text-black border-2 border-[#12263F] px-10 py-5 rounded-xl hover:bg-[#12263F] hover:text-white transform hover:-translate-y-1 transition-all duration-200 font-bold text-lg">
                 {t('cta.secondaryButton')}

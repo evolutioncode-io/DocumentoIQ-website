@@ -258,11 +258,9 @@ function About() {
           <p className="text-xl mb-10 text-white/90 leading-relaxed">
             {t('cta.subtitle')}
           </p>
-          <Link to={getLocalizedRoute('partners')}>
-            <button className="bg-white text-[color:var(--color-accent-700)] px-10 py-5 rounded-xl shadow-2xl hover:shadow-3xl transform hover:-translate-y-1 transition-all duration-200 font-bold text-lg">
+          <Link to={getLocalizedRoute('partners')} className="inline-block text-center bg-white text-[color:var(--color-accent-700)] px-10 py-5 rounded-xl shadow-2xl hover:shadow-3xl transform hover:-translate-y-1 transition-all duration-200 font-bold text-lg">
               {t('cta.button')}
-            </button>
-          </Link>
+            </Link>
         </div>
       </section>
     </div>

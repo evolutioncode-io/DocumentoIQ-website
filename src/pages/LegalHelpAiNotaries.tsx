@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 
 import { usePageMetadata } from '../hooks/usePageMetadata'
 import { useLanguage } from '../hooks/useLanguage'
+import YouTubeFacade from '../components/YouTubeFacade'
 
 import logoBlack from '../assets/logos/documentoiq-logo.svg'
 
@@ -44,11 +45,9 @@ function DocumentoIqNotaries() {
                             {t('hero.microcopy')}
                         </p>
                         <div className="flex flex-col sm:flex-row justify-center gap-4">
-                            <Link to={getLocalizedRoute('contact')}>
-                                <button className="btn-primary px-10 py-5 text-lg transition-all duration-300 ease-in-out hover:shadow-lg hover:scale-105 active:scale-95 text-black">
+                            <Link to={getLocalizedRoute('contact')} className="inline-block text-center btn-primary px-10 py-5 text-lg transition-all duration-300 ease-in-out hover:shadow-lg hover:scale-105 active:scale-95 text-black">
                                     {t('hero.primaryCta')}
-                                </button>
-                            </Link>
+                                </Link>
                             <a
                                 href={t('hero.secondaryCtaUrl')}
                                 target="_blank"
@@ -222,7 +221,7 @@ function DocumentoIqNotaries() {
                     </div>
 
                     <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                        {Object.entries(t('useCases.items', { returnObjects: true }) as any).map(([key, item]: [string, any]) => (
+                        {Object.entries(t('useCases.items', { returnObjects: true }) as Record<string, Record<string, string>>).map(([key, item]: [string, Record<string, string>]) => (
                             <div key={key} className="text-center p-8 card-surface card-hover-blue border-2 border-[color:var(--color-neutral-400)] rounded-2xl group cursor-pointer h-full flex flex-col">
                                 <h3 className="font-bold text-xl mb-3 text-heading group-hover:text-black transition-colors duration-300">{item.title}</h3>
                                 <p className="text-body mt-2">{item.description}</p>
@@ -272,24 +271,15 @@ function DocumentoIqNotaries() {
 
                     {/* YouTube Video Embed */}
                     <div className="mb-10 mx-auto max-w-3xl">
-                        <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
-                            <iframe
-                                className="absolute top-0 left-0 w-full h-full rounded-2xl shadow-2xl"
-                                src={t('cta.videoUrl')}
-                                title="DocumentoIQ Demo"
-                                frameBorder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                allowFullScreen
-                            />
+                        <div className="relative w-full aspect-video">
+                            <YouTubeFacade embedUrl={t('cta.videoUrl')} title={t('cta.title')} />
                         </div>
                     </div>
 
                     <div className="flex flex-col sm:flex-row justify-center gap-4">
-                        <Link to={getLocalizedRoute('contact')}>
-                            <button className="btn-primary px-10 py-5 text-lg transition-all duration-300 ease-in-out hover:shadow-lg hover:scale-105 active:scale-95 text-black">
+                        <Link to={getLocalizedRoute('contact')} className="inline-block text-center btn-primary px-10 py-5 text-lg transition-all duration-300 ease-in-out hover:shadow-lg hover:scale-105 active:scale-95 text-black">
                                 {t('cta.button')}
-                            </button>
-                        </Link>
+                            </Link>
                     </div>
                     <p className="text-sm text-white/70 mt-6">
                         {t('cta.microcopy')}
