@@ -63,7 +63,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="py-16 bg-black text-white">
+      <section className="py-16 bg-[#12263F] text-white">
         <div className="max-w-6xl mx-auto px-6">
           <div className="grid md:grid-cols-3 gap-8 text-center">
             {[
@@ -150,7 +150,7 @@ function Home() {
               key={useCase.title}
               className={`card-surface card-hover-blue bg-gradient-to-br ${useCase.color} p-8 rounded-2xl border ${useCase.border} cursor-pointer`}
             >
-              <div className="mb-4 text-[#FFCF00]">
+              <div className="mb-4 text-[#1D5FB8]">
                 <svg
                   className="w-12 h-12"
                   fill="none"
@@ -201,13 +201,13 @@ function Home() {
                 step: '1',
                 title: t('howItWorks.step1.title'),
                 description: t('howItWorks.step1.description'),
-                color: 'from-black to-black',
+                color: 'from-[#12263F] to-[#12263F]',
               },
               {
                 step: '2',
                 title: t('howItWorks.step2.title'),
                 description: t('howItWorks.step2.description'),
-                color: 'from-black to-black',
+                color: 'from-[#12263F] to-[#12263F]',
               },
               {
                 step: '3',
@@ -397,7 +397,7 @@ function Home() {
           <div className="overflow-x-auto rounded-2xl border-2 border-[color:var(--color-neutral-400)] bg-white shadow-sm">
             <table className="w-full min-w-[720px] border-collapse text-left">
               <thead>
-                <tr className="bg-black text-white">
+                <tr className="bg-[#12263F] text-white">
                   <th className="w-1/2 px-6 py-5 text-xl font-bold">
                     {t('comparison.generic.title')}
                     <span className="block mt-1 text-sm font-medium italic opacity-80">{t('comparison.generic.subtitle')}</span>
@@ -453,10 +453,10 @@ function Home() {
         </div>
       </section>
 
-      <section className="bg-black py-20 text-white">
+      <section className="bg-[#12263F] py-20 text-white">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <div className="mb-8">
-            <p className="inline-block mb-6 px-4 py-2 rounded-full bg-white/20 text-sm font-semibold tracking-wide text-[#FEC930] border border-[#FEC930]/60 shadow-sm">
+            <p className="inline-block mb-6 px-4 py-2 rounded-full bg-white/20 text-sm font-semibold tracking-wide text-[#9CC3FF] border border-[#9CC3FF]/60 shadow-sm">
               {t('testimonial.label')}
             </p>
             <blockquote className="text-2xl md:text-3xl font-medium leading-relaxed mb-8 italic" cite="">
@@ -464,7 +464,7 @@ function Home() {
             </blockquote>
           </div>
           <footer className="flex flex-col items-center">
-            <div className="w-16 h-16 bg-[#FEC930] rounded-full mb-4 flex items-center justify-center text-2xl font-bold text-black">
+            <div className="w-16 h-16 bg-[#1D5FB8] rounded-full mb-4 flex items-center justify-center text-2xl font-bold text-white">
               JM
             </div>
             <p className="font-semibold text-lg">{t('testimonial.author')}</p>
@@ -489,7 +489,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="bg-[#FEC930] py-20">
+      <section className="bg-[#E6EEF9] py-20">
         <div className="max-w-4xl mx-auto text-center px-6">
           <h2 className="text-4xl md:text-5xl font-bold mb-6 text-black">{t('cta.title')}</h2>
           <p className="text-xl mb-10 text-black leading-relaxed">
@@ -497,12 +497,12 @@ function Home() {
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <Link to={getLocalizedRoute('contact')}>
-              <button className="bg-black text-white px-10 py-5 rounded-xl shadow-2xl hover:shadow-3xl transform hover:-translate-y-1 transition-all duration-200 font-bold text-lg">
+              <button className="bg-[#12263F] text-white px-10 py-5 rounded-xl shadow-2xl hover:shadow-3xl transform hover:-translate-y-1 transition-all duration-200 font-bold text-lg">
                 {t('cta.buttonDemo')}
               </button>
             </Link>
             <Link to={getLocalizedRoute('product')}>
-              <button className="bg-transparent text-black border-2 border-black px-10 py-5 rounded-xl hover:bg-black hover:text-white transform hover:-translate-y-1 transition-all duration-200 font-bold text-lg">
+              <button className="bg-transparent text-black border-2 border-[#12263F] px-10 py-5 rounded-xl hover:bg-[#12263F] hover:text-white transform hover:-translate-y-1 transition-all duration-200 font-bold text-lg">
                 {t('cta.buttonStart')}
               </button>
             </Link>

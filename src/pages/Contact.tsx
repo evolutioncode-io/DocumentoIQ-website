@@ -178,7 +178,7 @@ function Contact() {
               </div>
             </div>
 
-            <div className="bg-black text-white border-2 border-black p-8 rounded-3xl shadow-xl text-center">
+            <div className="bg-[#12263F] text-white border-2 border-[#12263F] p-8 rounded-3xl shadow-xl text-center">
               <div className="flex items-center justify-center gap-2 mb-2">
                 <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
                   <path

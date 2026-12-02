@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { usePageMetadata } from '../hooks/usePageMetadata'
 import { useLanguage } from '../hooks/useLanguage'
 
-import logoBlack from '../assets/logos/Documento_IQ_black.png'
+import logoBlack from '../assets/logos/documentoiq-logo.svg'
 
 function DocumentoIqNotaries() {
     const { t } = useTranslation('notaries')
@@ -27,7 +27,7 @@ function DocumentoIqNotaries() {
                 <div className="max-w-6xl mx-auto px-6 relative">
                     <div className="text-center mb-16">
                         <div className="flex justify-center mb-6">
-                            <img src={logoBlack} alt="DocumentoIQ Logo" className="h-12 w-auto md:h-16" />
+                            <img src={logoBlack} alt="Documento IQ" width="304" height="32" className="h-6 w-auto md:h-8" />
                         </div>
                         <div className="inline-block mb-6">
                             <span className="text-sm font-semibold px-4 py-2 rounded-full bg-[rgba(254,201,48,0.15)] text-black">
@@ -87,11 +87,11 @@ function DocumentoIqNotaries() {
                     <div className="grid md:grid-cols-3 gap-8">
                         <div className="relative h-full">
                             <div className="card-surface card-hover-blue border-2 border-[color:var(--color-neutral-400)] p-8 rounded-3xl cursor-pointer h-full flex flex-col">
-                                <div className="absolute -top-6 -right-6 bg-[#FEC930] text-black w-16 h-16 rounded-full flex items-center justify-center text-3xl font-bold shadow-lg text-center">
+                                <div className="absolute -top-6 -right-6 bg-[#1D5FB8] text-white w-16 h-16 rounded-full flex items-center justify-center text-3xl font-bold shadow-lg text-center">
                                     1
                                 </div>
                                 <div className="mb-6">
-                                    <svg className="w-16 h-16 text-[#FEC930]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <svg className="w-16 h-16 text-[#1D5FB8]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
                                     </svg>
                                 </div>
@@ -109,11 +109,11 @@ function DocumentoIqNotaries() {
 
                         <div className="relative h-full">
                             <div className="card-surface card-hover-blue border-2 border-[color:var(--color-neutral-400)] p-8 rounded-3xl cursor-pointer h-full flex flex-col">
-                                <div className="absolute -top-6 -right-6 bg-[#FEC930] text-black w-16 h-16 rounded-full flex items-center justify-center text-3xl font-bold shadow-lg text-center">
+                                <div className="absolute -top-6 -right-6 bg-[#1D5FB8] text-white w-16 h-16 rounded-full flex items-center justify-center text-3xl font-bold shadow-lg text-center">
                                     2
                                 </div>
                                 <div className="mb-6">
-                                    <svg className="w-16 h-16 text-[#FEC930]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <svg className="w-16 h-16 text-[#1D5FB8]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
                                     </svg>
                                 </div>
@@ -140,11 +140,11 @@ function DocumentoIqNotaries() {
 
                         <div className="relative h-full">
                             <div className="card-surface card-hover-blue border-2 border-[color:var(--color-neutral-400)] p-8 rounded-3xl cursor-pointer h-full flex flex-col">
-                                <div className="absolute -top-6 -right-6 bg-[#FEC930] text-black w-16 h-16 rounded-full flex items-center justify-center text-3xl font-bold shadow-lg text-center">
+                                <div className="absolute -top-6 -right-6 bg-[#1D5FB8] text-white w-16 h-16 rounded-full flex items-center justify-center text-3xl font-bold shadow-lg text-center">
                                     3
                                 </div>
                                 <div className="mb-6">
-                                    <svg className="w-16 h-16 text-[#FEC930]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <svg className="w-16 h-16 text-[#1D5FB8]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                                     </svg>
                                 </div>
@@ -175,7 +175,7 @@ function DocumentoIqNotaries() {
                             <div className="space-y-4">
                                 {businessBenefits.map((benefit, index) => (
                                     <div key={index} className="flex items-start gap-3 p-4 card-surface border-2 border-[color:var(--color-neutral-400)] rounded-xl">
-                                        <svg className="w-6 h-6 text-[#FEC930] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <svg className="w-6 h-6 text-[#1D5FB8] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                                             <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                                         </svg>
                                         <p className="text-body font-medium">{benefit}</p>
@@ -188,7 +188,7 @@ function DocumentoIqNotaries() {
                             <div className="space-y-4">
                                 {technicalBenefits.map((benefit, index) => (
                                     <div key={index} className="flex items-start gap-3 p-4 card-surface border-2 border-[color:var(--color-neutral-400)] rounded-xl">
-                                        <svg className="w-6 h-6 text-[#FEC930] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <svg className="w-6 h-6 text-[#1D5FB8] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                                             <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                                         </svg>
                                         <p className="text-body font-medium">

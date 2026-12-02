@@ -1,31 +1,31 @@
 @import 'tailwindcss';
 
 :root {
-  /* Brand palette (DocumentoIQ) - Updated to Yellow/Black theme */
-  --color-primary-900: #000000;
-  --color-primary-800: #000000;
-  --color-primary-700: #000000;
+  /* Brand palette (DocumentoIQ) - navy + azul (brand 2026) */
+  --color-primary-900: #12263F;
+  --color-primary-800: #1B3454;
+  --color-primary-700: #164C95;
 
-  --color-neutral-900: #000000;
-  --color-neutral-700: #4a5568;
-  --color-neutral-400: #000000;
-  --color-neutral-100: #F8F8F8;
+  --color-neutral-900: #1B1F27;
+  --color-neutral-700: #575D68;
+  --color-neutral-400: #D2D3D8;
+  --color-neutral-100: #F7F7F8;
   --color-neutral-000: #ffffff;
 
-  --color-accent-700: #FFCF00;
-  --color-accent-500: #FEC930;
-  --color-accent-300: #FEC930;
+  --color-accent-700: #1D5FB8;
+  --color-accent-500: #164C95;
+  --color-accent-300: #E6EEF9;
 
-  --color-accent-gray: #EEEEEE;
-  --color-yellow-transparent: rgba(254, 201, 48, 0.15);
+  --color-accent-gray: #E4E4E7;
+  --color-yellow-transparent: rgba(29, 95, 184, 0.10);
 
   --color-success: #2f855a;
   --color-warning: #b7791f;
   --color-error: #c53030;
 
   /* Gradients */
-  --gradient-primary: linear-gradient(135deg, #000000, #000000);
-  --gradient-secondary: linear-gradient(90deg, #FEC930, #FEC930);
+  --gradient-primary: linear-gradient(135deg, #12263F, #1B3454);
+  --gradient-secondary: linear-gradient(90deg, #1D5FB8, #164C95);
 
   color: var(--color-neutral-900);
   background-color: var(--color-neutral-000);
@@ -106,8 +106,8 @@ a {
 }
 
 .btn-primary {
-  background: #FEC930;
-  color: #000000;
+  background: #1D5FB8;
+  color: #FFFFFF;
   border-radius: 6px;
 }
 
@@ -135,7 +135,7 @@ a {
 
 .card-surface {
   background: var(--color-neutral-000);
-  border: 1px solid #000000;
+  border: 1px solid #E4E4E7;
   box-shadow: 0 6px 18px rgba(26, 32, 44, 0.06);
 }
 
@@ -144,11 +144,11 @@ a {
 
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(254, 201, 48, 0.4), 0 0 0 0 rgba(254, 201, 48, 0.4);
+    box-shadow: 0 0 0 0 rgba(29, 95, 184, 0.4), 0 0 0 0 rgba(29, 95, 184, 0.4);
   }
 
   50% {
-    box-shadow: 0 0 0 4px rgba(254, 201, 48, 0.2), 0 0 0 8px rgba(254, 201, 48, 0.1);
+    box-shadow: 0 0 0 4px rgba(29, 95, 184, 0.2), 0 0 0 8px rgba(29, 95, 184, 0.1);
   }
 }
 
@@ -156,13 +156,13 @@ a {
 
   0%,
   100% {
-    border-color: #FEC930;
-    box-shadow: 0 0 5px rgba(254, 201, 48, 0.3), inset 0 0 5px rgba(254, 201, 48, 0.1);
+    border-color: #1D5FB8;
+    box-shadow: 0 0 5px rgba(29, 95, 184, 0.3), inset 0 0 5px rgba(29, 95, 184, 0.1);
   }
 
   50% {
-    border-color: #FFCF00;
-    box-shadow: 0 0 15px rgba(254, 201, 48, 0.5), inset 0 0 10px rgba(254, 201, 48, 0.15);
+    border-color: #1D5FB8;
+    box-shadow: 0 0 15px rgba(29, 95, 184, 0.5), inset 0 0 10px rgba(29, 95, 184, 0.15);
   }
 }
 
@@ -248,7 +248,7 @@ a {
   transition: all .15s;
 }
 .nav-item:hover { background: #F1F5F9; color: #1E293B; }
-.nav-item.active { background: #FEF9C3; color: #000000; font-weight: 600; }
+.nav-item.active { background: #E6EEF9; color: #164C95; font-weight: 600; }
 .nav-item .ic { width: 24px; text-align: center; font-size: .75rem; flex-shrink: 0; }
 
 .nav-section-label {
@@ -266,12 +266,12 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #FEC930;
-  border: 1px solid #FEC930;
+  background: #1D5FB8;
+  border: 1px solid #1D5FB8;
   border-radius: 99px;
   padding: 4px 12px;
   font-size: .7rem;
-  color: #000000;
+  color: #FFFFFF;
   font-weight: 500;
 }
 
@@ -290,5 +290,5 @@ a {
   transition: all .15s;
   white-space: nowrap;
 }
-.pill:hover { border-color: #FEC930; color: #FEC930; }
-.pill.active { background: #FEC930; border-color: #FEC930; color: #000000; }
+.pill:hover { border-color: #1D5FB8; color: #1D5FB8; }
+.pill.active { background: #1D5FB8; border-color: #1D5FB8; color: #FFFFFF; }
