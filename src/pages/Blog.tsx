@@ -1,68 +1,19 @@
-import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useLocation, Link } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 
 import { usePageMetadata } from '../hooks/usePageMetadata'
 import { useLanguage } from '../hooks/useLanguage'
 
 function Blog() {
     const { t } = useTranslation('blog')
-    const location = useLocation()
     const { getLocalizedRoute } = useLanguage()
 
     usePageMetadata({
         titleKey: 'blog.title',
         descriptionKey: 'blog.description',
         namespace: 'meta',
+        structuredData: [{ '@type': 'Blog', name: 'DocumentoIQ Blog', publisher: { '@id': 'https://www.documentoiq.com/#organization' } }],
     })
-
-    // Article Schema for featured blog post
-    useEffect(() => {
-        const baseUrl = typeof window !== 'undefined' ? window.location.origin : 'https://documentoiq.com'
-        const currentUrl = `${baseUrl}${location.pathname}`
-        const isSpanish = location.pathname.startsWith('/es')
-
-        const articleSchema = {
-            '@context': 'https://schema.org',
-            '@type': 'Article',
-            headline: t('featured.title'),
-            description: t('featured.description'),
-            author: {
-                '@type': 'Organization',
-                name: 'DocumentoIQ',
-            },
-            publisher: {
-                '@type': 'Organization',
-                name: 'DocumentoIQ',
-                logo: {
-                    '@type': 'ImageObject',
-                    url: `${baseUrl}/logo.png`,
-                },
-            },
-            datePublished: '2025-01-20',
-            dateModified: '2025-01-20',
-            mainEntityOfPage: {
-                '@type': 'WebPage',
-                '@id': currentUrl,
-            },
-            inLanguage: isSpanish ? 'es-ES' : 'en-US',
-            articleSection: 'Document Automation',
-            keywords: ['document automation', 'AI', 'OCR', 'intelligent document processing', 'legaltech'],
-        }
-
-        const script = document.createElement('script')
-        script.type = 'application/ld+json'
-        script.id = 'documentoiq-article-schema'
-        script.textContent = JSON.stringify(articleSchema)
-        document.head.appendChild(script)
-
-        return () => {
-            const existingScript = document.head.querySelector('script#documentoiq-article-schema')
-            if (existingScript) {
-                existingScript.remove()
-            }
-        }
-    }, [t, location.pathname])
 
     const categories = [
         {

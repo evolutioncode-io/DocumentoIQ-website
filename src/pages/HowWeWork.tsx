@@ -40,11 +40,9 @@ function HowWeWork() {
                             {t('hero.subtitle')}
                         </p>
                         <div className="flex flex-col items-center">
-                            <Link to={getLocalizedRoute('contact')}>
-                                <button className="btn-primary px-10 py-5 text-lg transition-all duration-300 ease-in-out hover:shadow-lg hover:scale-105 active:scale-95 text-black">
+                            <Link to={getLocalizedRoute('contact')} className="inline-block text-center btn-primary px-10 py-5 text-lg transition-all duration-300 ease-in-out hover:shadow-lg hover:scale-105 active:scale-95 text-black">
                                     {t('hero.primaryCta')}
-                                </button>
-                            </Link>
+                                </Link>
                             <p className="text-sm text-body/80 mt-4 italic">
                                 {t('hero.microcopy')}
                             </p>
@@ -75,7 +73,7 @@ function HowWeWork() {
                     <div className="space-y-12">
                         {[1, 2, 3, 4, 5].map((num) => {
                             const stepKey = `steps.step${num}`
-                            const step = t(stepKey, { returnObjects: true }) as any
+                            const step = t(stepKey, { returnObjects: true }) as { title: string; description: string; results: string[]; footer?: string; disclaimer?: string }
                             return (
                                 <div key={num} className="card-surface border-2 border-[color:var(--color-neutral-400)] p-10 rounded-3xl relative overflow-hidden group hover:border-[#1D5FB8] transition-colors duration-300">
                                     <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
@@ -169,11 +167,9 @@ function HowWeWork() {
                         {t('cta.subtitle')}
                     </p>
                     <div className="flex flex-col items-center">
-                        <Link to={getLocalizedRoute('contact')}>
-                            <button className="btn-primary px-10 py-5 text-lg transition-all duration-300 ease-in-out hover:shadow-lg hover:scale-105 active:scale-95 text-black">
+                        <Link to={getLocalizedRoute('contact')} className="inline-block text-center btn-primary px-10 py-5 text-lg transition-all duration-300 ease-in-out hover:shadow-lg hover:scale-105 active:scale-95 text-black">
                                 {t('cta.button')}
-                            </button>
-                        </Link>
+                            </Link>
                         <p className="text-sm text-white/70 mt-6 italic">
                             {t('cta.microcopy')}
                         </p>

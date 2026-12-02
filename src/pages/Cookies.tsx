@@ -104,13 +104,13 @@ function Cookies() {
             <p className="text-body leading-relaxed mb-6">{t('control.content')}</p>
             <div className="space-y-4">
               <div className="bg-surface-muted p-5 rounded-xl border border-ui">
-                <h4 className="font-bold mb-2 text-heading">{t('control.items.browser')}</h4>
+                <h3 className="font-bold mb-2 text-heading">{t('control.items.browser')}</h3>
               </div>
               <div className="bg-surface-muted p-5 rounded-xl border border-ui">
-                <h4 className="font-bold mb-2 text-heading">{t('control.items.preferences')}</h4>
+                <h3 className="font-bold mb-2 text-heading">{t('control.items.preferences')}</h3>
               </div>
               <div className="bg-surface-muted p-5 rounded-xl border border-ui">
-                <h4 className="font-bold mb-2 text-heading">{t('control.items.optout')}</h4>
+                <h3 className="font-bold mb-2 text-heading">{t('control.items.optout')}</h3>
               </div>
             </div>
             <p className="mt-6 p-4 bg-surface-muted border-l-4 border-[color:var(--color-warning)] text-body">{t('control.warning')}</p>

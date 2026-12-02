@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
 import { useLanguage } from '../hooks/useLanguage'
-import { usePageMetadata } from '../hooks/usePageMetadata'
+import { faqJsonLd, usePageMetadata } from '../hooks/usePageMetadata'
 
 type Plan = { name: string; audience: string; tagline: string; description: string; includesTitle: string; features: string[]; cta: string }
 type Stage = { title: string; action?: string; description: string }
@@ -17,7 +17,7 @@ function Plans() {
   const growth = t('growth.items', { returnObjects: true }) as Stage[]
   const faqs = t('faq.items', { returnObjects: true }) as Array<{ question: string; answer: string }>
 
-  usePageMetadata({ titleKey: 'pricing.title', descriptionKey: 'pricing.description', namespace: 'meta' })
+  usePageMetadata({ titleKey: 'pricing.title', descriptionKey: 'pricing.description', namespace: 'meta', structuredData: faqJsonLd(faqs) })
 
   const mark = (enabled: boolean) => enabled ? <span className="text-green-600 font-bold">✓</span> : <span className="text-body/50">—</span>
 

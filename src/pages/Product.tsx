@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 
 import { usePageMetadata } from '../hooks/usePageMetadata'
 import { useLanguage } from '../hooks/useLanguage'
+import YouTubeFacade from '../components/YouTubeFacade'
 
 function Product() {
   const { t } = useTranslation('product')
@@ -76,7 +77,7 @@ function Product() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={card.iconPath} />
                   </svg>
                 </div>
-                <h3 className="font-bold text-2xl mb-4 text-heading">{card.heading}</h3>
+                <h2 className="font-bold text-2xl mb-4 text-heading">{card.heading}</h2>
                 <p className="text-body leading-relaxed">{card.description}</p>
                 <div className="mt-6 pt-6 border-t border-[color:var(--color-neutral-400)]">
                   <div className="flex items-center gap-2 text-sm text-body">
@@ -162,29 +163,18 @@ function Product() {
 
           {/* YouTube Video Embed */}
           <div className="mb-10 mx-auto max-w-3xl">
-            <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
-              <iframe
-                className="absolute top-0 left-0 w-full h-full rounded-2xl shadow-2xl"
-                src={t('cta.videoUrl')}
-                title="DocuHelp AI Demo"
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
+            <div className="relative w-full aspect-video">
+              <YouTubeFacade embedUrl={t('cta.videoUrl')} title={t('cta.title')} />
             </div>
           </div>
 
           <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <Link to={getLocalizedRoute('useCases')}>
-              <button type="button" aria-disabled="true" className="btn-primary px-10 py-5 text-lg cursor-default">
-                {t('cta.buttonPrimary')}
-              </button>
+            <Link to={getLocalizedRoute('useCases')} className="inline-block text-center btn-primary px-10 py-5 text-lg">
+              {t('cta.buttonPrimary')}
             </Link>
-            <Link to={getLocalizedRoute('contact')}>
-              <button className="btn-secondary border-white !text-white px-10 py-5 text-lg transition-all duration-300 ease-in-out hover:bg-white hover:!text-[color:var(--color-accent-700)] hover:shadow-lg hover:scale-105 active:scale-95">
+            <Link to={getLocalizedRoute('contact')} className="inline-block text-center btn-secondary border-white !text-white px-10 py-5 text-lg transition-all duration-300 ease-in-out hover:bg-white hover:!text-[color:var(--color-accent-700)] hover:shadow-lg hover:scale-105 active:scale-95">
                 {t('cta.buttonSecondary')}
-              </button>
-            </Link>
+              </Link>
           </div>
         </div>
       </section>

@@ -2,54 +2,226 @@ import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 
+import { absoluteUrl, findRouteKey, languageFromPath, routeMappings, SITE_URL } from '../routes'
+import { supportedLanguages, type SupportedLanguage } from '../utils/i18n'
+
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg`
+
+type JsonLd = Record<string, unknown>
+
 type PageMetadataOptions = {
   title?: string
   description?: string
   titleKey?: string
   descriptionKey?: string
   namespace?: string
+  /** Absolute or root-relative URL of the share image (1200x630). */
   image?: string
-  type?: string
+  type?: 'website' | 'article'
   ogTitle?: string
   ogDescription?: string
-  ogUrl?: string
-  canonicalUrl?: string
   twitterCard?: string
+  /** Extra JSON-LD blocks for this page (SoftwareApplication, BlogPosting, FAQPage...). */
+  structuredData?: JsonLd[]
+  /** Pages that must not be indexed (e.g. 404). */
+  noindex?: boolean
 }
 
-// Helper function to get or create meta element
-function getOrCreateMeta(attr: string, value: string, property = false) {
-  const selector = property ? `meta[property="${attr}"]` : `meta[name="${attr}"]`
-  let meta = document.head.querySelector<HTMLMetaElement>(selector)
-  if (!meta) {
-    meta = document.createElement('meta')
-    if (property) {
-      meta.setAttribute('property', attr)
-    } else {
-      meta.setAttribute('name', attr)
-    }
-    document.head.appendChild(meta)
+export type HeadData = {
+  lang: SupportedLanguage
+  title: string
+  description: string
+  canonical: string
+  robots: string
+  alternates: Array<{ hreflang: string; href: string }>
+  meta: Array<{ key: 'name' | 'property'; name: string; content: string }>
+  jsonLd: JsonLd[]
+}
+
+const ogLocales: Record<SupportedLanguage, string> = {
+  en: 'en_US',
+  'en-GB': 'en_GB',
+  es: 'es_ES',
+  'pt-BR': 'pt_BR',
+}
+
+const hreflangs: Record<SupportedLanguage, string> = {
+  en: 'en-US',
+  'en-GB': 'en-GB',
+  es: 'es',
+  'pt-BR': 'pt-BR',
+}
+
+export const organizationJsonLd: JsonLd = {
+  '@type': 'Organization',
+  '@id': `${SITE_URL}/#organization`,
+  name: 'DocumentoIQ',
+  url: `${SITE_URL}/`,
+  logo: `${SITE_URL}/icon-512.png`,
+  sameAs: ['https://www.linkedin.com/company/documentoiq/', 'https://www.youtube.com/@DocumentoIQ_Official'],
+}
+
+/** Builds a FAQPage block from question/answer pairs. */
+export function faqJsonLd(items: Array<{ question: string; answer: string }> | undefined): JsonLd[] {
+  if (!Array.isArray(items) || items.length === 0) return []
+  return [
+    {
+      '@type': 'FAQPage',
+      mainEntity: items.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      })),
+    },
+  ]
+}
+
+function toAbsolute(url: string): string {
+  return url.startsWith('http') ? url : `${SITE_URL}${url.startsWith('/') ? '' : '/'}${url}`
+}
+
+function buildHead(pathname: string, opts: Required<Pick<PageMetadataOptions, 'image' | 'type'>> & PageMetadataOptions & { title: string; description: string }): HeadData {
+  const lang = languageFromPath(pathname)
+  const routeKey = findRouteKey(pathname)
+  // Canonical: the route's own clean URL; unknown paths keep their pathname.
+  const canonical = absoluteUrl(routeKey ? routeMappings[lang][routeKey] : pathname)
+  const alternates = routeKey
+    ? [
+        ...supportedLanguages.map((lng) => ({ hreflang: hreflangs[lng], href: absoluteUrl(routeMappings[lng][routeKey]) })),
+        { hreflang: 'x-default', href: absoluteUrl(routeMappings.en[routeKey]) },
+      ]
+    : []
+  const image = toAbsolute(opts.image)
+  const ogTitle = opts.ogTitle || opts.title
+  const ogDescription = opts.ogDescription || opts.description
+
+  const meta: HeadData['meta'] = [
+    { key: 'property', name: 'og:type', content: opts.type },
+    { key: 'property', name: 'og:url', content: canonical },
+    { key: 'property', name: 'og:title', content: ogTitle },
+    { key: 'property', name: 'og:description', content: ogDescription },
+    { key: 'property', name: 'og:image', content: image },
+    { key: 'property', name: 'og:site_name', content: 'DocumentoIQ' },
+    { key: 'property', name: 'og:locale', content: ogLocales[lang] },
+    { key: 'name', name: 'twitter:card', content: opts.twitterCard || 'summary_large_image' },
+    { key: 'name', name: 'twitter:title', content: ogTitle },
+    { key: 'name', name: 'twitter:description', content: ogDescription },
+    { key: 'name', name: 'twitter:image', content: image },
+  ]
+
+  const jsonLd: JsonLd[] = [
+    organizationJsonLd,
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      name: 'DocumentoIQ',
+      url: `${SITE_URL}/`,
+      inLanguage: hreflangs[lang],
+      publisher: { '@id': `${SITE_URL}/#organization` },
+    },
+  ]
+  if (routeKey && routeKey !== 'home') {
+    jsonLd.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'DocumentoIQ', item: absoluteUrl(routeMappings[lang].home) },
+        { '@type': 'ListItem', position: 2, name: opts.title.split(' | ')[0], item: canonical },
+      ],
+    })
   }
-  meta.setAttribute('content', value)
-  return meta
+  jsonLd.push(...(opts.structuredData ?? []))
+
+  return {
+    lang,
+    title: opts.title,
+    description: opts.description,
+    canonical,
+    robots: opts.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large',
+    alternates,
+    meta,
+    jsonLd: jsonLd.map((block) => ({ '@context': 'https://schema.org', ...block })),
+  }
 }
 
-// Helper function to get or create link element
-function getOrCreateLink(rel: string, href: string, hreflang?: string) {
-  const selector = hreflang
-    ? `link[rel="${rel}"][hreflang="${hreflang}"]`
-    : `link[rel="${rel}"]`
-  let link = document.head.querySelector<HTMLLinkElement>(selector)
-  if (!link) {
-    link = document.createElement('link')
-    link.setAttribute('rel', rel)
-    if (hreflang) {
-      link.setAttribute('hreflang', hreflang)
-    }
+// ---- SSR collection ------------------------------------------------------
+
+let ssrHead: { current: HeadData | null } | null = null
+
+/** Called by entry-server before each render; usePageMetadata fills it. */
+export function collectHead() {
+  ssrHead = { current: null }
+  return ssrHead
+}
+
+function reportSsrHead(head: HeadData) {
+  if (typeof window === 'undefined' && ssrHead) ssrHead.current = head
+}
+
+function escapeHtml(value: string): string {
+  return value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+}
+
+/** Serialises the head for the prerendered HTML (same tags the hook manages). */
+export function renderHeadTags(head: HeadData): string {
+  const tags = [
+    `<title>${escapeHtml(head.title)}</title>`,
+    `<meta name="description" content="${escapeHtml(head.description)}" />`,
+    `<meta name="robots" content="${head.robots}" />`,
+    `<link rel="canonical" href="${head.canonical}" />`,
+    ...head.alternates.map((a) => `<link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" />`),
+    ...head.meta.map((m) => `<meta ${m.key}="${m.name}" content="${escapeHtml(m.content)}" />`),
+    ...head.jsonLd.map(
+      (block) => `<script type="application/ld+json" data-page-jsonld>${JSON.stringify(block).replace(/</g, '\\u003c')}</script>`,
+    ),
+  ]
+  return tags.join('\n    ')
+}
+
+// ---- Client DOM updates --------------------------------------------------
+
+function upsertMeta(key: 'name' | 'property', name: string, content: string) {
+  let el = document.head.querySelector<HTMLMetaElement>(`meta[${key}="${name}"]`)
+  if (!el) {
+    el = document.createElement('meta')
+    el.setAttribute(key, name)
+    document.head.appendChild(el)
+  }
+  el.setAttribute('content', content)
+}
+
+function applyHead(head: HeadData) {
+  document.documentElement.lang = head.lang
+  document.title = head.title
+  upsertMeta('name', 'description', head.description)
+  upsertMeta('name', 'robots', head.robots)
+
+  let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+  if (!canonical) {
+    canonical = document.createElement('link')
+    canonical.rel = 'canonical'
+    document.head.appendChild(canonical)
+  }
+  canonical.href = head.canonical
+
+  document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove())
+  for (const alt of head.alternates) {
+    const link = document.createElement('link')
+    link.rel = 'alternate'
+    link.hreflang = alt.hreflang
+    link.href = alt.href
     document.head.appendChild(link)
   }
-  link.setAttribute('href', href)
-  return link
+
+  for (const m of head.meta) upsertMeta(m.key, m.name, m.content)
+
+  document.head.querySelectorAll('script[data-page-jsonld]').forEach((el) => el.remove())
+  for (const block of head.jsonLd) {
+    const script = document.createElement('script')
+    script.type = 'application/ld+json'
+    script.setAttribute('data-page-jsonld', '')
+    script.textContent = JSON.stringify(block)
+    document.head.appendChild(script)
+  }
 }
 
 export function usePageMetadata({
@@ -58,205 +230,22 @@ export function usePageMetadata({
   titleKey,
   descriptionKey,
   namespace = 'meta',
-  image = 'https://documentoiq.com/og-image.jpg',
+  image = DEFAULT_OG_IMAGE,
   type = 'website',
-  ogTitle,
-  ogDescription,
-  ogUrl,
-  canonicalUrl,
-  twitterCard,
+  ...rest
 }: PageMetadataOptions) {
   const { t } = useTranslation(namespace)
-  const location = useLocation()
+  const { pathname } = useLocation()
 
-  // Use translation keys if provided, otherwise use direct strings
-  const finalTitle = titleKey ? t(titleKey) : title || ''
+  const finalTitle = titleKey ? t(titleKey) : title || 'DocumentoIQ'
   const finalDescription = descriptionKey ? t(descriptionKey) : description || ''
 
-  // Get current language and URLs
-  const currentPath = location.pathname
-  const normalizedPath = currentPath.toLowerCase()
-  const isSpanish = normalizedPath.startsWith('/es')
-  const isPortuguese = normalizedPath.startsWith('/pt-br')
-  const isBritish = normalizedPath.startsWith('/en-gb')
-  const currentLang = isSpanish ? 'es' : isPortuguese ? 'pt-BR' : isBritish ? 'en-GB' : 'en'
-  const baseUrl = typeof window !== 'undefined' ? window.location.origin : 'https://documentoiq.com'
-  const currentUrl = `${baseUrl}${currentPath}`
-  const currentPathWithoutLang = isSpanish
-    ? currentPath.replace('/es', '') || '/'
-    : isPortuguese
-      ? currentPath.replace('/pt-br', '') || '/'
-      : isBritish
-        ? currentPath.replace('/en-gb', '') || '/'
-        : currentPath
-  const enPath = currentPathWithoutLang === '/' ? '/' : currentPathWithoutLang
-  const esPath = currentPathWithoutLang === '/' ? '/es/' : `/es${currentPathWithoutLang}`
-  const ptBrPath = currentPathWithoutLang === '/' ? '/pt-br/' : `/pt-br${currentPathWithoutLang}`
-  const enGbPath = currentPathWithoutLang === '/' ? '/en-gb/' : `/en-gb${currentPathWithoutLang}`
+  const head = buildHead(pathname, { ...rest, title: finalTitle, description: finalDescription, image, type })
 
-  // Update lang attribute on HTML element
+  reportSsrHead(head)
+
+  const serialized = JSON.stringify(head)
   useEffect(() => {
-    if (typeof document !== 'undefined') {
-      document.documentElement.lang = currentLang
-    }
-  }, [currentLang])
-
-  // Update title
-  useEffect(() => {
-    if (typeof document === 'undefined' || !finalTitle) {
-      return
-    }
-
-    const previousTitle = document.title
-    document.title = finalTitle
-
-    return () => {
-      document.title = previousTitle
-    }
-  }, [finalTitle])
-
-  // Update all meta tags and structured data
-  useEffect(() => {
-    if (typeof document === 'undefined') {
-      return
-    }
-
-    // Basic meta tags
-    getOrCreateMeta('description', finalDescription)
-    getOrCreateMeta('title', finalTitle)
-
-    // Open Graph tags
-    getOrCreateMeta('og:title', ogTitle || finalTitle, true)
-    getOrCreateMeta('og:description', ogDescription || finalDescription, true)
-    getOrCreateMeta('og:image', image, true)
-    getOrCreateMeta('og:url', ogUrl || currentUrl, true)
-    getOrCreateMeta('og:type', type, true)
-    getOrCreateMeta('og:site_name', 'DocumentoIQ', true)
-    getOrCreateMeta(
-      'og:locale',
-      currentLang === 'es' ? 'es_ES' : currentLang === 'pt-BR' ? 'pt_BR' : currentLang === 'en-GB' ? 'en_GB' : 'en_US',
-      true
-    )
-
-    // Twitter Card tags
-    getOrCreateMeta('twitter:card', twitterCard || 'summary_large_image')
-    getOrCreateMeta('twitter:title', ogTitle || finalTitle)
-    getOrCreateMeta('twitter:description', ogDescription || finalDescription)
-    getOrCreateMeta('twitter:image', image)
-    getOrCreateMeta('twitter:url', ogUrl || currentUrl)
-
-    // Canonical URL
-    getOrCreateLink('canonical', canonicalUrl || currentUrl)
-
-    // Hreflang tags
-    getOrCreateLink('alternate', `${baseUrl}${enPath}`, 'en')
-    getOrCreateLink('alternate', `${baseUrl}${esPath}`, 'es')
-    getOrCreateLink('alternate', `${baseUrl}${ptBrPath}`, 'pt-BR')
-    getOrCreateLink('alternate', `${baseUrl}${enGbPath}`, 'en-GB')
-    getOrCreateLink('alternate', `${baseUrl}${enPath}`, 'x-default')
-
-    // Structured Data (JSON-LD)
-    const existingScript = document.head.querySelector('script[type="application/ld+json"]#documentoiq-structured-data')
-    if (existingScript) {
-      existingScript.remove()
-    }
-
-    const structuredData = {
-      '@context': 'https://schema.org',
-      '@type': 'Organization',
-      name: 'DocumentoIQ',
-      url: baseUrl,
-      logo: `${baseUrl}/logo.png`,
-      description: finalDescription,
-      sameAs: [
-        // Add social media URLs when available
-        // 'https://www.facebook.com/documentoiq',
-        // 'https://twitter.com/documentoiq',
-        // 'https://www.linkedin.com/company/documentoiq',
-      ],
-      contactPoint: {
-        '@type': 'ContactPoint',
-        contactType: 'Customer Service',
-        availableLanguage: ['English', 'Spanish', 'Portuguese'],
-      },
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: '4.8',
-        reviewCount: '127',
-      },
-    }
-
-    const languageTags = ['en-US', 'es-ES', 'pt-BR', 'en-GB']
-    const currentLanguageTag = currentLang === 'es' ? 'es-ES' : currentLang === 'pt-BR' ? 'pt-BR' : currentLang === 'en-GB' ? 'en-GB' : 'en-US'
-
-    const webSiteStructuredData = {
-      '@context': 'https://schema.org',
-      '@type': 'WebSite',
-      name: 'DocumentoIQ',
-      url: baseUrl,
-      alternateName: ['DocumentoIQ AI', 'Document IQ'],
-      description: finalDescription,
-      inLanguage: [currentLanguageTag, ...languageTags.filter((tag) => tag !== currentLanguageTag)],
-      potentialAction: {
-        '@type': 'SearchAction',
-        target: {
-          '@type': 'EntryPoint',
-          urlTemplate: `${baseUrl}/search?q={search_term_string}`,
-        },
-        'query-input': 'required name=search_term_string',
-      },
-    }
-
-    const breadcrumbStructuredData = {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: 'Home',
-          item: baseUrl,
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: finalTitle,
-          item: currentUrl,
-        },
-      ],
-    }
-
-    // Create and append structured data scripts
-    const script1 = document.createElement('script')
-    script1.type = 'application/ld+json'
-    script1.id = 'documentoiq-structured-data-org'
-    script1.textContent = JSON.stringify(structuredData)
-    document.head.appendChild(script1)
-
-    const script2 = document.createElement('script')
-    script2.type = 'application/ld+json'
-    script2.id = 'documentoiq-structured-data-website'
-    script2.textContent = JSON.stringify(webSiteStructuredData)
-    document.head.appendChild(script2)
-
-    const script3 = document.createElement('script')
-    script3.type = 'application/ld+json'
-    script3.id = 'documentoiq-structured-data-breadcrumb'
-    script3.textContent = JSON.stringify(breadcrumbStructuredData)
-    document.head.appendChild(script3)
-
-    return () => {
-      // Cleanup structured data scripts on unmount
-      document.head.querySelectorAll('script[id^="documentoiq-structured-data"]').forEach((el) => el.remove())
-    }
-  }, [finalTitle, finalDescription, currentUrl, image, type, currentLang, baseUrl, enPath, esPath, ptBrPath, enGbPath, ogTitle, ogDescription, ogUrl, canonicalUrl, twitterCard])
-
-  // Cleanup hreflang tags on unmount
-  useEffect(() => {
-    return () => {
-      if (typeof document !== 'undefined') {
-        document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove())
-      }
-    }
-  }, [])
+    applyHead(JSON.parse(serialized) as HeadData)
+  }, [serialized])
 }

@@ -2,22 +2,29 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { usePageMetadata } from '../hooks/usePageMetadata'
 import { useLanguage } from '../hooks/useLanguage'
+import type { BlogPostConfig } from '../blogPosts'
+import { absoluteUrl, routeMappings, SITE_URL } from '../routes'
 
-interface BlogPostProps {
-    contentNamespace: string
-    metadataNamespace: string
-    heroImage?: string
+type BlogSection = {
+    title: string
+    content?: string | string[]
+    intro?: string
+    components?: Record<string, { title: string; description: string }>
+    list?: string[]
+    conclusion?: string
 }
 
-function BlogPost({
-    contentNamespace,
-    metadataNamespace,
-    heroImage,
-}: BlogPostProps) {
+interface BlogPostProps {
+    post: BlogPostConfig
+}
+
+function BlogPost({ post }: BlogPostProps) {
+    const { contentNamespace, metadataNamespace, hero } = post
+    const heroImage = hero.src
     const { t } = useTranslation(contentNamespace)
     const { t: tMeta } = useTranslation(metadataNamespace)
     const { t: tBlog } = useTranslation('blog')
-    const { getLocalizedRoute } = useLanguage()
+    const { getLocalizedRoute, currentLanguage } = useLanguage()
 
     usePageMetadata({
         titleKey: 'title',
@@ -25,10 +32,23 @@ function BlogPost({
         namespace: metadataNamespace,
         ogTitle: tMeta('og_title'),
         ogDescription: tMeta('og_description'),
-        ogUrl: tMeta('og_url'),
-        canonicalUrl: tMeta('canonical'),
         twitterCard: tMeta('twitter_card'),
-        image: heroImage || 'https://documentoiq.com/og-image.jpg',
+        type: 'article',
+        image: post.ogImage,
+        structuredData: [
+            {
+                '@type': 'BlogPosting',
+                headline: t('hero.title'),
+                description: tMeta('meta_description'),
+                image: [absoluteUrl(post.ogImage)],
+                datePublished: post.datePublished,
+                dateModified: post.dateModified,
+                inLanguage: currentLanguage === 'en' ? 'en-US' : currentLanguage,
+                mainEntityOfPage: absoluteUrl(routeMappings[currentLanguage][post.routeKey]),
+                author: { '@type': 'Organization', name: 'DocumentoIQ', url: `${SITE_URL}/` },
+                publisher: { '@id': `${SITE_URL}/#organization` },
+            },
+        ],
     })
 
     // Helper to render section content which is an array of strings
@@ -50,14 +70,14 @@ function BlogPost({
 
 
     // Strategy: Iterate over the 'sections' object from translation
-    const sections = t('sections', { returnObjects: true }) as Record<string, any>
+    const sections = t('sections', { returnObjects: true }) as Record<string, BlogSection>
 
     return (
         <div className="min-h-screen bg-app">
             {/* Hero Section */}
             <section className="relative bg-surface py-20 overflow-hidden">
                 <div className="absolute inset-0 bg-hero-overlay" />
-                <div className={`max-w-6xl mx-auto px-6 relative z-10 ${heroImage ? 'grid md:grid-cols-2 gap-12 items-center' : ''}`}>
+                <div className={`max-w-6xl mx-auto px-6 relative z-10 grid md:grid-cols-2 gap-12 items-center`}>
                     <div>
                         <Link
                             to={getLocalizedRoute('blog')}
@@ -79,6 +99,11 @@ function BlogPost({
                         <div className="flex justify-center md:justify-end">
                             <img
                                 src={heroImage}
+                                srcSet={`${hero.srcSmall} 640w, ${hero.src} 1024w`}
+                                sizes="(min-width: 768px) 560px, 100vw"
+                                width={hero.width}
+                                height={hero.height}
+                                fetchPriority="high"
                                 alt={t('hero.title')}
                                 className="rounded-2xl shadow-2xl max-w-full h-auto transform hover:scale-[1.02] transition-transform duration-300"
                             />
@@ -114,7 +139,7 @@ function BlogPost({
 
                                 {section.components && (
                                     <div className="grid gap-6 mb-8">
-                                        {Object.entries(section.components).map(([compKey, comp]: [string, any]) => (
+                                        {Object.entries(section.components).map(([compKey, comp]) => (
                                             <div key={compKey} className="bg-surface-muted p-6 rounded-xl border border-[color:var(--color-neutral-300)]">
                                                 <h3 className="text-xl font-bold mb-2 text-[color:var(--color-primary-700)]">{comp.title}</h3>
                                                 <p className="text-body">{comp.description}</p>
@@ -150,11 +175,9 @@ function BlogPost({
             <section className="bg-gradient-secondary py-20 text-white">
                 <div className="max-w-4xl mx-auto px-6 text-center">
                     <h2 className="text-3xl md:text-4xl font-bold mb-8">{t('cta.title')}</h2>
-                    <Link to={getLocalizedRoute('contact')}>
-                        <button className="bg-white text-[color:var(--color-accent-700)] px-10 py-4 rounded-xl font-bold shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all">
+                    <Link to={getLocalizedRoute('contact')} className="inline-block text-center bg-white text-[color:var(--color-accent-700)] px-10 py-4 rounded-xl font-bold shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all">
                             {t('cta.button')}
-                        </button>
-                    </Link>
+                        </Link>
                 </div>
             </section>
 

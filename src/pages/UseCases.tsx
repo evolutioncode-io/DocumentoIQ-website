@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 
 import { usePageMetadata } from '../hooks/usePageMetadata'
 import { useLanguage } from '../hooks/useLanguage'
+import type { RouteKey } from '../routes'
 
 function UseCases() {
   const { t } = useTranslation('useCases')
@@ -31,16 +32,12 @@ function UseCases() {
             {t('hero.subtitle')}
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <Link to={getLocalizedRoute('product')}>
-              <button className="btn-primary px-8 py-4 shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200 font-semibold text-lg">
+            <Link to={getLocalizedRoute('product')} className="inline-block text-center btn-primary px-8 py-4 shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200 font-semibold text-lg">
                 {t('hero.ctaPrimary')}
-              </button>
-            </Link>
-            <Link to={getLocalizedRoute('contact')}>
-              <button className="px-8 py-4 border-2 border-[#12263F] rounded-xl hover:bg-[#12263F] hover:text-white transform hover:-translate-y-1 transition-all duration-200 font-semibold text-lg">
+              </Link>
+            <Link to={getLocalizedRoute('contact')} className="inline-block text-center px-8 py-4 border-2 border-[#12263F] rounded-xl hover:bg-[#12263F] hover:text-white transform hover:-translate-y-1 transition-all duration-200 font-semibold text-lg">
                 {t('hero.ctaSecondary')}
-              </button>
-            </Link>
+              </Link>
           </div>
         </div>
       </section>
@@ -105,7 +102,7 @@ function UseCases() {
               className={`space-y-4 animate-reveal-up ${index === 0 ? 'delay-200' : index === 1 ? 'delay-400' : 'delay-600'
                 }`}
             >
-              <Link to={getLocalizedRoute(block.routeKey as any)} className="block">
+              <Link to={getLocalizedRoute(block.routeKey as RouteKey)} className="block">
                 <div className="card-surface card-hover-blue border-2 border-[color:var(--color-neutral-400)] p-10 rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 cursor-pointer group">
                   <div className="bg-surface-muted group-hover:bg-[color:var(--color-primary-800)]/10 w-20 h-20 rounded-2xl flex items-center justify-center mb-6 shadow-lg transition-colors duration-300">
                     <svg className="w-10 h-10 text-[color:var(--color-primary-800)] group-hover:text-[color:var(--color-primary-700)] transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -118,7 +115,7 @@ function UseCases() {
 
                   <div className="space-y-4 mb-8">
                     <div className="bg-surface-muted group-hover:bg-[color:var(--color-primary-800)]/5 border border-transparent group-hover:border-[color:var(--color-primary-800)]/20 p-4 rounded-xl transition-all duration-300">
-                      <h4 className="font-semibold text-lg mb-2 text-heading group-hover:text-[color:var(--color-primary-800)] transition-colors duration-300">{t('mainCases.documentsTitle')}</h4>
+                      <h3 className="font-semibold text-lg mb-2 text-heading group-hover:text-[color:var(--color-primary-800)] transition-colors duration-300">{t('mainCases.documentsTitle')}</h3>
                       <ul className="space-y-2 text-body">
                         {(['one', 'two', 'three', 'four'] as const).map((item) => (
                           <li key={item} className="flex items-start gap-2">
@@ -130,7 +127,7 @@ function UseCases() {
                     </div>
 
                     <div className="bg-surface-muted group-hover:bg-[color:var(--color-primary-800)]/5 border border-transparent group-hover:border-[color:var(--color-primary-800)]/20 p-4 rounded-xl transition-all duration-300">
-                      <h4 className="font-semibold text-lg mb-2 text-heading group-hover:text-[color:var(--color-primary-800)] transition-colors duration-300">{t('mainCases.resultsTitle')}</h4>
+                      <h3 className="font-semibold text-lg mb-2 text-heading group-hover:text-[color:var(--color-primary-800)] transition-colors duration-300">{t('mainCases.resultsTitle')}</h3>
                       <ul className="space-y-2 text-body">
                         {(['one', 'two'] as const).map((item) => (
                           <li key={item} className="flex items-start gap-2">
@@ -198,7 +195,7 @@ function UseCases() {
                     </svg>
                   </div>
                 </div>
-                <h4 className="font-bold text-lg mb-2 text-heading group-hover:text-[color:var(--color-primary-800)] transition-colors duration-300">{industry.title}</h4>
+                <h3 className="font-bold text-lg mb-2 text-heading group-hover:text-[color:var(--color-primary-800)] transition-colors duration-300">{industry.title}</h3>
                 <p className="text-body text-sm">{industry.description}</p>
               </div>
             ))}
@@ -212,11 +209,9 @@ function UseCases() {
           <p className="text-xl mb-10 text-white/90 leading-relaxed">
             {t('cta.subtitle')}
           </p>
-          <Link to={getLocalizedRoute('contact')}>
-            <button className="bg-white text-[color:var(--color-accent-700)] px-10 py-5 rounded-xl shadow-2xl hover:shadow-3xl hover:bg-[color:var(--color-primary-800)] hover:text-white transform hover:-translate-y-1 transition-all duration-200 font-bold text-lg">
+          <Link to={getLocalizedRoute('contact')} className="inline-block text-center bg-white text-[color:var(--color-accent-700)] px-10 py-5 rounded-xl shadow-2xl hover:shadow-3xl hover:bg-[color:var(--color-primary-800)] hover:text-white transform hover:-translate-y-1 transition-all duration-200 font-bold text-lg">
               {t('cta.button')}
-            </button>
-          </Link>
+            </Link>
         </div>
       </section>
     </div>
