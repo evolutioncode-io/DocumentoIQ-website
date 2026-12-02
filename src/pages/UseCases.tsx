@@ -37,7 +37,7 @@ function UseCases() {
               </button>
             </Link>
             <Link to={getLocalizedRoute('contact')}>
-              <button className="px-8 py-4 border-2 border-black rounded-xl hover:bg-black hover:text-white transform hover:-translate-y-1 transition-all duration-200 font-semibold text-lg">
+              <button className="px-8 py-4 border-2 border-[#12263F] rounded-xl hover:bg-[#12263F] hover:text-white transform hover:-translate-y-1 transition-all duration-200 font-semibold text-lg">
                 {t('hero.ctaSecondary')}
               </button>
             </Link>

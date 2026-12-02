@@ -5,8 +5,8 @@ import { useTranslation } from 'react-i18next'
 import { LanguageSelector } from './LanguageSelector'
 import { useLanguage } from '../hooks/useLanguage'
 
-import logoBlack from '../assets/logos/Documento_IQ_black.png'
-import logoWhite from '../assets/logos/Documento_IQ_white.png'
+import logoBlack from '../assets/logos/documentoiq-logo.svg'
+import logoWhite from '../assets/logos/documentoiq-logo-white.svg'
 
 const baseNavLinkClasses = 'text-body hover:text-[color:var(--color-accent-500)] font-medium transition-colors cursor-pointer'
 
@@ -36,7 +36,7 @@ function Layout() {
 
   return (
     <div className="min-h-screen flex flex-col bg-app">
-      <div className="bg-[#FEC930] text-black text-center py-2 px-4 text-sm font-semibold">
+      <div className="bg-[#12263F] text-white text-center py-2 px-4 text-sm font-semibold">
         <span>{t('footer.banner')}</span>
       </div>
 
@@ -47,7 +47,7 @@ function Layout() {
               to={getLocalizedRoute('home')}
               className="flex items-center cursor-pointer"
             >
-              <img src={logoBlack} alt="DocumentoIQ Logo" className="h-8 w-auto" />
+              <img src={logoBlack} alt="Documento IQ" width="190" height="20" className="h-5 w-auto" />
             </Link>
 
             <div className="hidden lg:flex items-center gap-8">
@@ -209,12 +209,12 @@ function Layout() {
         <Outlet />
       </main>
 
-      <footer className="bg-black text-white">
+      <footer className="bg-[#12263F] text-white">
         <div className="max-w-7xl mx-auto px-6 py-16">
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
             <div>
               <div className="mb-6">
-                <img src={logoWhite} alt="DocumentoIQ Logo" className="h-10 w-auto" />
+                <img src={logoWhite} alt="Documento IQ" width="228" height="24" className="h-6 w-auto" loading="lazy" />
               </div>
               <p className="text-white/75 leading-relaxed mb-4">{t('footer.description')}</p>
               <div className="flex gap-4">

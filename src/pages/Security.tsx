@@ -67,7 +67,7 @@ function Security() {
       <section className="py-20 max-w-7xl mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <div>
-            <div className="text-[#FFCF00] mb-6">
+            <div className="text-[#1D5FB8] mb-6">
               <ServerIcon />
             </div>
             <h2 className="text-4xl font-bold mb-6 text-heading">{t('infrastructure.title')}</h2>
@@ -103,7 +103,7 @@ function Security() {
       <section className="bg-surface-muted py-20">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
-            <div className="text-[#FFCF00] flex justify-center mb-6">
+            <div className="text-[#1D5FB8] flex justify-center mb-6">
               <ShieldCheckIcon />
             </div>
             <h2 className="text-4xl font-bold mb-6 text-heading">{t('protection.title')}</h2>
@@ -133,7 +133,7 @@ function Security() {
       {/* Access Control */}
       <section className="py-20 max-w-7xl mx-auto px-6">
         <div className="text-center mb-16">
-          <div className="text-[#FFCF00] flex justify-center mb-6">
+          <div className="text-[#1D5FB8] flex justify-center mb-6">
             <LockClosedIcon />
           </div>
           <h2 className="text-4xl font-bold mb-6 text-heading">{t('access.title')}</h2>
@@ -148,7 +148,7 @@ function Security() {
             { key: 'isolation' },
             { key: 'audit' },
           ].map((item) => (
-            <div key={item.key} className="p-6 bg-white rounded-2xl border-2 border-ui hover:border-[#FFCF00] transition-colors shadow-sm">
+            <div key={item.key} className="p-6 bg-white rounded-2xl border-2 border-ui hover:border-[#1D5FB8] transition-colors shadow-sm">
               <h4 className="font-bold text-heading mb-3">{t(`access.${item.key}.title`)}</h4>
               <p className="text-sm text-body leading-relaxed">{t(`access.${item.key}.description`)}</p>
             </div>
@@ -157,10 +157,10 @@ function Security() {
       </section>
 
       {/* AI Security */}
-      <section className="bg-black py-20 text-white">
+      <section className="bg-[#12263F] py-20 text-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
-            <div className="text-[#FFCF00] flex justify-center mb-6">
+            <div className="text-[#1D5FB8] flex justify-center mb-6">
               <CpuChipIcon />
             </div>
             <h2 className="text-4xl font-bold mb-6">{t('ai.title')}</h2>
@@ -189,7 +189,7 @@ function Security() {
               </div>
             </div>
             <div className="space-y-8">
-              <div className="bg-[#FFCF00] text-black p-6 rounded-2xl">
+              <div className="bg-[#1D5FB8] text-white p-6 rounded-2xl">
                 <h4 className="font-bold mb-2">{t('ai.important.title')}</h4>
                 <p className="text-sm font-medium leading-relaxed">{t('ai.important.description')}</p>
               </div>
@@ -198,7 +198,7 @@ function Security() {
                 <ul className="grid grid-cols-1 gap-2">
                   {(t('ai.measures.items', { returnObjects: true }) as string[] || []).map((item: string, i: number) => (
                     <li key={i} className="flex items-center gap-2 text-sm text-white/80">
-                      <span className="text-[#FFCF00]">✓</span> {item}
+                      <span className="text-[#9CC3FF]">✓</span> {item}
                     </li>
                   ))}
                 </ul>
@@ -226,7 +226,7 @@ function Security() {
       </section>
 
       {/* CTA Section */}
-      <section className="bg-[#FEC930] py-20">
+      <section className="bg-[#E6EEF9] py-20">
         <div className="max-w-4xl mx-auto text-center px-6">
           <h2 className="text-4xl md:text-5xl font-bold mb-6 text-black">{t('cta.title')}</h2>
           <p className="text-xl mb-10 text-black leading-relaxed">
@@ -234,12 +234,12 @@ function Security() {
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <Link to={getLocalizedRoute('contact')}>
-              <button className="bg-black text-white px-10 py-5 rounded-xl shadow-2xl hover:shadow-3xl transform hover:-translate-y-1 transition-all duration-200 font-bold text-lg">
+              <button className="bg-[#12263F] text-white px-10 py-5 rounded-xl shadow-2xl hover:shadow-3xl transform hover:-translate-y-1 transition-all duration-200 font-bold text-lg">
                 {t('cta.primaryButton')}
               </button>
             </Link>
             <a href="https://meetings.hubspot.com/hpensado3" target="_blank" rel="noopener noreferrer">
-              <button className="bg-transparent text-black border-2 border-black px-10 py-5 rounded-xl hover:bg-black hover:text-white transform hover:-translate-y-1 transition-all duration-200 font-bold text-lg">
+              <button className="bg-transparent text-black border-2 border-[#12263F] px-10 py-5 rounded-xl hover:bg-[#12263F] hover:text-white transform hover:-translate-y-1 transition-all duration-200 font-bold text-lg">
                 {t('cta.secondaryButton')}
               </button>
             </a>

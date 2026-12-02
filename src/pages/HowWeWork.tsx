@@ -26,7 +26,7 @@ function HowWeWork() {
                         <div className="flex justify-center flex-wrap gap-4 mb-8">
                             {(t('hero.highlights', { returnObjects: true }) as string[]).map((highlight, index) => (
                                 <span key={index} className="text-sm font-semibold px-4 py-2 rounded-full flex items-center gap-2" style={{ backgroundColor: 'rgba(254, 201, 48, 0.15)', color: '#000000' }}>
-                                    <svg className="w-4 h-4 text-[#FEC930]" fill="currentColor" viewBox="0 0 20 20">
+                                    <svg className="w-4 h-4 text-[#1D5FB8]" fill="currentColor" viewBox="0 0 20 20">
                                         <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                                     </svg>
                                     {highlight}
@@ -77,7 +77,7 @@ function HowWeWork() {
                             const stepKey = `steps.step${num}`
                             const step = t(stepKey, { returnObjects: true }) as any
                             return (
-                                <div key={num} className="card-surface border-2 border-[color:var(--color-neutral-400)] p-10 rounded-3xl relative overflow-hidden group hover:border-[#FEC930] transition-colors duration-300">
+                                <div key={num} className="card-surface border-2 border-[color:var(--color-neutral-400)] p-10 rounded-3xl relative overflow-hidden group hover:border-[#1D5FB8] transition-colors duration-300">
                                     <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
                                         <span className="text-9xl font-bold text-heading">{num}</span>
                                     </div>
@@ -95,7 +95,7 @@ function HowWeWork() {
                                                 <ul className="space-y-3">
                                                     {step.results.map((result: string, idx: number) => (
                                                         <li key={idx} className="flex items-start gap-2">
-                                                            <svg className="w-5 h-5 text-[#FEC930] flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                                            <svg className="w-5 h-5 text-[#1D5FB8] flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                                                                 <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                                                             </svg>
                                                             <span className="text-body font-medium">{result}</span>
@@ -136,8 +136,8 @@ function HowWeWork() {
                     <div className="grid md:grid-cols-3 lg:grid-cols-5 gap-6">
                         {expectationsItems.map((item, index) => (
                             <div key={index} className="flex flex-col items-center text-center p-6 card-surface border-2 border-[color:var(--color-neutral-400)] rounded-2xl">
-                                <div className="w-12 h-12 bg-[#FEC930]/10 rounded-full flex items-center justify-center mb-4">
-                                    <svg className="w-6 h-6 text-[#FEC930]" fill="currentColor" viewBox="0 0 20 20">
+                                <div className="w-12 h-12 bg-[#1D5FB8]/10 rounded-full flex items-center justify-center mb-4">
+                                    <svg className="w-6 h-6 text-[#1D5FB8]" fill="currentColor" viewBox="0 0 20 20">
                                         <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                                     </svg>
                                 </div>

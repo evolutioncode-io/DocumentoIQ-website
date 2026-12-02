@@ -160,7 +160,7 @@ function Partners() {
 
           {/* Who can partner */}
           <div>
-            <div className="bg-[#FEC930]/10 p-6 rounded-2xl border border-[#FEC930]/30 max-w-3xl mx-auto">
+            <div className="bg-[#1D5FB8]/10 p-6 rounded-2xl border border-[#1D5FB8]/30 max-w-3xl mx-auto">
               <p className="text-body font-medium text-center text-lg">
                 {t('profiles.description')}
               </p>
@@ -174,13 +174,13 @@ function Partners() {
       <section className="bg-surface py-20 border-t border-ui">
         <div className="max-w-5xl mx-auto px-6">
           <h2 className="text-4xl font-bold mb-16 text-center text-heading">{t('process.title')}</h2>
-          <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-[#FEC930] before:to-transparent">
+          <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-[#1D5FB8] before:to-transparent">
             {(t('process.steps', { returnObjects: true }) as any[] || []).map((step: any, index: number) => (
               <div key={index} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-                <div className="flex items-center justify-center w-10 h-10 rounded-full border-4 border-surface bg-[#FEC930] text-black font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                <div className="flex items-center justify-center w-10 h-10 rounded-full border-4 border-surface bg-[#1D5FB8] text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
                   {step.number}
                 </div>
-                <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-surface p-6 rounded-2xl border-2 border-ui shadow-sm hover:border-[#FEC930] transition-colors">
+                <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-surface p-6 rounded-2xl border-2 border-ui shadow-sm hover:border-[#1D5FB8] transition-colors">
                   <h4 className="font-bold text-xl mb-2 text-heading">{step.title}</h4>
                   <p className="text-body leading-relaxed">{step.description}</p>
                 </div>
@@ -191,7 +191,7 @@ function Partners() {
       </section>
 
       {/* Final CTA */}
-      <section className="bg-black py-24 text-center">
+      <section className="bg-[#12263F] py-24 text-center">
         <div className="max-w-4xl mx-auto px-6">
           <h2 className="text-4xl font-bold mb-6 text-white">{t('ctaFinal.title')}</h2>
           <p className="text-xl text-white/80 mb-12 leading-relaxed">
