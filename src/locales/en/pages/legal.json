@@ -1,0 +1,97 @@
+{
+    "hero": {
+        "badge": "Specialization",
+        "title": "Document Intelligence for Legal Teams",
+        "subtitle": "DocumentoIQ helps analyze, extract and organize information from contracts, case files and other legal documents, reducing review times while always keeping the final decision in the hands of the professional.",
+        "microcopy": "Designed to understand documentation specific to the legal environment.",
+        "primaryCta": "Request a demo",
+        "secondaryCta": "See DocumentoIQ in action",
+        "secondaryCtaUrl": "https://youtu.be/TANYp27Ue5Y"
+    },
+    "whatIs": {
+        "title": "Why a specialization for legal teams?",
+        "description": "Contracts, case files and other legal documents require an understanding of specific document structures and legal contexts. DocumentoIQ incorporates specialized document logic to identify and organize relevant information and facilitate its review.",
+        "disclaimer": "DocumentoIQ assists the document process; legal interpretation and the final decision always remain in the hands of the legal professional."
+    },
+    "howItWorks": {
+        "title": "How does DocumentoIQ for Legal Teams work?",
+        "steps": {
+            "step1": {
+                "title": "1. Document upload",
+                "description": "Upload contracts, case files and other legal documents in digital or scanned format.",
+                "footer": "Compatible with PDFs and images."
+            },
+            "step2": {
+                "title": "2. Specialized document understanding",
+                "intro": "DocumentoIQ analyzes the document, identifies relevant information and organizes it automatically.",
+                "footer": "Advanced OCR + Document Intelligence"
+            },
+            "step3": {
+                "title": "3. Review and validation",
+                "description": "Review the organized information, perform the necessary validations and continue with your document process.",
+                "footer": "Export and integration available."
+            }
+        }
+    },
+    "benefits": {
+        "title": "What does DocumentoIQ bring to a legal team?",
+        "description": "DocumentoIQ combines document specialization for legal teams with capabilities designed to integrate naturally into their work processes.",
+        "business": {
+            "title": "Operational benefits",
+            "items": [
+                "Reduces review times",
+                "Decreases document errors",
+                "Organizes information automatically",
+                "Keeps control in the hands of the legal team"
+            ]
+        },
+        "technical": {
+            "title": "Platform capabilities",
+            "items": [
+                "Advanced OCR",
+                "Configurable information extraction",
+                "Visual review and validation",
+                "Export and integration"
+            ]
+        }
+    },
+    "useCases": {
+        "title": "Documentation understood by the Legal Teams specialization",
+        "description": "DocumentoIQ incorporates document logic to identify, organize and facilitate the review of different types of legal and corporate documentation.",
+        "items": {
+            "contracts": {
+                "title": "Contracts and agreements",
+                "description": "Identifies parties, dates, clauses, obligations and other relevant data in civil, mercantile and commercial contracts."
+            },
+            "minutes": {
+                "title": "Minutes and powers of attorney",
+                "description": "Organizes information from articles of incorporation, meeting minutes and powers of attorney to facilitate the review of corporate data and granted powers."
+            },
+            "deeds": {
+                "title": "Public deeds",
+                "description": "Identifies appearing parties, legal acts, properties and other relevant elements of a public deed."
+            },
+            "credit": {
+                "title": "Credit and mortgage files",
+                "description": "Extracts relevant information from contracts, guarantees and documents associated with credit and mortgage transactions."
+            }
+        }
+    },
+    "brand": {
+        "title": "One platform. Multiple specializations.",
+        "tagline": "The Legal Teams specialization is part of DocumentoIQ, a Document Intelligence platform designed to adapt to different document processes through specific specializations.",
+        "cta": "Explore all specializations →"
+    },
+    "security": {
+        "title": "Protection and trust in every document",
+        "description": "DocumentoIQ is designed to protect information and provide a reliable experience at every stage of the document process, regardless of the specialization you work with.",
+        "link": "Learn how we protect your information →"
+    },
+    "cta": {
+        "title": "Discover how DocumentoIQ transforms your legal team's operation",
+        "subtitle": "Learn how the Legal Teams specialization helps reduce the operational burden of document review so your team can spend more time on legal analysis and higher-value activities.",
+        "button": "Request a demo",
+        "microcopy": "Learn how DocumentoIQ can adapt to your legal team's processes.",
+        "videoUrl": "https://www.youtube.com/embed/TANYp27Ue5Y"
+    }
+}

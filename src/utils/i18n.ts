@@ -12,7 +12,7 @@ export type SupportedLanguage = (typeof supportedLanguages)[number]
 const namespaceFiles: Record<string, string> = {
   common: 'common', nav: 'nav', meta: 'meta',
   home: 'pages/home', product: 'pages/product', useCases: 'pages/useCases',
-  notaries: 'pages/notaries', banking: 'pages/banking', howWeWork: 'pages/howWeWork',
+  notaries: 'pages/notaries', banking: 'pages/banking', legal: 'pages/legal', howWeWork: 'pages/howWeWork',
   about: 'pages/about', contact: 'pages/contact', blog: 'pages/blog',
   privacy: 'pages/privacy', terms: 'pages/terms', cookies: 'pages/cookies',
   security: 'pages/security', partners: 'pages/partners', plans: 'pages/plans',
