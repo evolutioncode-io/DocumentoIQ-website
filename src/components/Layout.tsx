@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
 import { LanguageSelector } from './LanguageSelector'
+import ShortsSection from './ShortsSection'
 import { useLanguage } from '../hooks/useLanguage'
 
 import logoBlack from '../assets/logos/documentoiq-logo.svg'
@@ -32,6 +33,11 @@ function Layout() {
   }
 
   const year = new Date().getFullYear()
+
+  // Legal pages stay free of marketing content.
+  const isLegalPage = (['privacy', 'terms', 'cookies'] as const).some(
+    (key) => getLocalizedRoute(key) === location.pathname,
+  )
 
   const navItems = [
     { labelKey: 'nav.blog', pathKey: 'blog' as const },
@@ -213,6 +219,9 @@ function Layout() {
       <main className="flex-grow">
         <Outlet />
       </main>
+
+      {/* Keyed by path so a playing short stops when the page changes. */}
+      {!isLegalPage && <ShortsSection key={location.pathname} />}
 
       <footer className="bg-[#12263F] text-white">
         <div className="max-w-7xl mx-auto px-6 py-16">

@@ -47,5 +47,11 @@
     "partnersProgram": "Programa Partners",
     "partnersLogin": "Entrar",
     "menu": "Menu"
+  },
+  "shorts": {
+    "eyebrow": "Documento IQ em menos de um minuto",
+    "title": "Veja em ação",
+    "viewAll": "Ver todos no YouTube",
+    "play": "Reproduzir: {{title}}"
   }
 }
