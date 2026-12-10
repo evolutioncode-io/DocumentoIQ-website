@@ -134,12 +134,9 @@ function ShortsSection() {
   const isPlaying = (short: Short, layout: Layout) => playing?.id === short.id && playing.layout === layout
 
   const heading = (
-    <div>
-      <p className="text-sm font-semibold uppercase tracking-widest text-[color:var(--color-accent-700)] mb-2">
-        {t('shorts.eyebrow')}
-      </p>
-      <h2 className="text-3xl md:text-4xl font-bold text-heading">{t('shorts.title')}</h2>
-    </div>
+    <h2 className="text-sm font-semibold uppercase tracking-widest text-[color:var(--color-accent-700)]">
+      {t('shorts.eyebrow')}
+    </h2>
   )
 
   const channelLink = (
