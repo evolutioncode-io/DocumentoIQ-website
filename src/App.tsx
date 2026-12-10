@@ -13,6 +13,7 @@ const Blog = lazy(() => import('./pages/Blog'))
 const Contact = lazy(() => import('./pages/Contact'))
 const Product = lazy(() => import('./pages/Product'))
 const DocumentoIqBanking = lazy(() => import('./pages/LegalHelpAiBanking'))
+const DocumentoIqLegal = lazy(() => import('./pages/LegalHelpAiLegal'))
 const DocumentoIqNotaries = lazy(() => import('./pages/LegalHelpAiNotaries'))
 const UseCases = lazy(() => import('./pages/UseCases'))
 const Privacy = lazy(() => import('./pages/Privacy'))
@@ -72,6 +73,7 @@ const pageElements: Partial<Record<RouteKey, ReactElement>> = {
   product: <Product />,
   legalHelpAiNotaries: <DocumentoIqNotaries />,
   legalHelpAiBanking: <DocumentoIqBanking />,
+  legalHelpAiLegal: <DocumentoIqLegal />,
   howWeWork: <HowWeWork />,
   useCases: <UseCases />,
   blog: <Blog />,

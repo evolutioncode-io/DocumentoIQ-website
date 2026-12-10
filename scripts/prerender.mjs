@@ -25,7 +25,7 @@ const manifest = JSON.parse(await readFile(join(distDir, '.vite', 'manifest.json
 // Page component of each route, to preload its chunk.
 const pageFiles = {
   home: 'Home', product: 'Product', legalHelpAiNotaries: 'LegalHelpAiNotaries',
-  legalHelpAiBanking: 'LegalHelpAiBanking', howWeWork: 'HowWeWork', useCases: 'UseCases',
+  legalHelpAiBanking: 'LegalHelpAiBanking', legalHelpAiLegal: 'LegalHelpAiLegal', howWeWork: 'HowWeWork', useCases: 'UseCases',
   blog: 'Blog', about: 'About', contact: 'Contact', privacy: 'Privacy', terms: 'Terms',
   cookies: 'Cookies', security: 'Security', partners: 'Partners', plans: 'Plans',
 }

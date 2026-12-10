@@ -71,6 +71,7 @@ function Layout() {
                       getLocalizedRoute('useCases'),
                       getLocalizedRoute('legalHelpAiNotaries'),
                       getLocalizedRoute('legalHelpAiBanking'),
+                      getLocalizedRoute('legalHelpAiLegal'),
                     ]
                     const isActive = specializationPaths.includes(location.pathname)
                     return `${baseNavLinkClasses} flex items-center gap-1 ${isActive ? 'text-[color:var(--color-accent-700)]' : ''}`
@@ -87,6 +88,9 @@ function Layout() {
                   </NavLink>
                   <NavLink to={getLocalizedRoute('legalHelpAiBanking')} className="block px-4 py-2 text-sm text-body hover:bg-surface-muted transition-colors">
                     {t('nav.banking')}
+                  </NavLink>
+                  <NavLink to={getLocalizedRoute('legalHelpAiLegal')} className="block px-4 py-2 text-sm text-body hover:bg-surface-muted transition-colors">
+                    {t('nav.legal')}
                   </NavLink>
                 </div>
               </div>
@@ -174,6 +178,7 @@ function Layout() {
                       <NavLink to={getLocalizedRoute('useCases')} className={mobileNavLinkClasses}>{t('nav.useCases')}</NavLink>
                       <NavLink to={getLocalizedRoute('legalHelpAiNotaries')} className={mobileNavLinkClasses}>{t('nav.notary')}</NavLink>
                       <NavLink to={getLocalizedRoute('legalHelpAiBanking')} className={mobileNavLinkClasses}>{t('nav.banking')}</NavLink>
+                      <NavLink to={getLocalizedRoute('legalHelpAiLegal')} className={mobileNavLinkClasses}>{t('nav.legal')}</NavLink>
                     </div>
                   )}
                 </div>

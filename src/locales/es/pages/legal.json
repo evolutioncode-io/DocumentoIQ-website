@@ -1,0 +1,97 @@
+{
+    "hero": {
+        "badge": "Especialización",
+        "title": "Inteligencia Documental para Áreas Legales",
+        "subtitle": "DocumentoIQ ayuda a analizar, extraer y organizar la información de contratos, expedientes y otros documentos legales, reduciendo tiempos de revisión y manteniendo siempre la decisión final en manos del profesional.",
+        "microcopy": "Diseñada para comprender la documentación propia del entorno jurídico.",
+        "primaryCta": "Solicitar una demo",
+        "secondaryCta": "Ver DocumentoIQ en acción",
+        "secondaryCtaUrl": "https://youtu.be/7hdGKURhwgY"
+    },
+    "whatIs": {
+        "title": "¿Por qué una especialización para áreas legales?",
+        "description": "Los contratos, expedientes y demás documentos legales requieren comprender estructuras documentales y contextos jurídicos específicos. DocumentoIQ incorpora lógica documental especializada para identificar, organizar la información relevante y facilitar su revisión.",
+        "disclaimer": "DocumentoIQ asiste el proceso documental; la interpretación jurídica y la decisión final permanecen siempre en manos del profesional legal."
+    },
+    "howItWorks": {
+        "title": "¿Cómo funciona DocumentoIQ para Áreas Legales?",
+        "steps": {
+            "step1": {
+                "title": "1. Carga de documentos",
+                "description": "Carga contratos, expedientes y otros documentos legales en formato digital o escaneado.",
+                "footer": "Compatible con PDF e imágenes."
+            },
+            "step2": {
+                "title": "2. Comprensión documental especializada",
+                "intro": "DocumentoIQ analiza el documento, identifica la información relevante y la organiza automáticamente.",
+                "footer": "OCR avanzado + Inteligencia Documental"
+            },
+            "step3": {
+                "title": "3. Revisión y validación",
+                "description": "Consulta la información organizada, realiza las validaciones necesarias y continúa con tu proceso documental.",
+                "footer": "Exportación e integración disponibles."
+            }
+        }
+    },
+    "benefits": {
+        "title": "¿Qué aporta DocumentoIQ a un área legal?",
+        "description": "DocumentoIQ combina una especialización documental para áreas legales con capacidades diseñadas para integrarse de forma natural a sus procesos de trabajo.",
+        "business": {
+            "title": "Beneficios para la operación",
+            "items": [
+                "Reduce tiempos de revisión",
+                "Disminuye errores documentales",
+                "Organiza la información automáticamente",
+                "Mantiene el control en manos del equipo legal"
+            ]
+        },
+        "technical": {
+            "title": "Capacidades de la plataforma",
+            "items": [
+                "OCR avanzado",
+                "Extracción configurable de información",
+                "Revisión visual y validación",
+                "Exportación e integración"
+            ]
+        }
+    },
+    "useCases": {
+        "title": "Documentación que comprende la especialización para Áreas Legales",
+        "description": "DocumentoIQ incorpora lógica documental para identificar, organizar y facilitar la revisión de distintos tipos de documentación jurídica y corporativa.",
+        "items": {
+            "contracts": {
+                "title": "Contratos y convenios",
+                "description": "Identifica partes, fechas, cláusulas, obligaciones y otros datos relevantes de contratos civiles, mercantiles y comerciales."
+            },
+            "minutes": {
+                "title": "Actas y poderes",
+                "description": "Organiza información de actas constitutivas, asambleas y poderes para facilitar la revisión de datos societarios y facultades."
+            },
+            "deeds": {
+                "title": "Escrituras públicas",
+                "description": "Identifica comparecientes, actos jurídicos, inmuebles y otros elementos relevantes de una escritura pública."
+            },
+            "credit": {
+                "title": "Expedientes crediticios e hipotecarios",
+                "description": "Extrae información relevante de contratos, garantías y documentos asociados a operaciones de crédito e hipotecas."
+            }
+        }
+    },
+    "brand": {
+        "title": "Una plataforma. Múltiples especializaciones.",
+        "tagline": "La especialización para Áreas Legales forma parte de DocumentoIQ, una plataforma de Inteligencia Documental diseñada para adaptarse a distintos procesos documentales mediante especializaciones específicas.",
+        "cta": "Explorar todas las especializaciones →"
+    },
+    "security": {
+        "title": "Protección y confianza en cada documento",
+        "description": "DocumentoIQ está diseñado para proteger la información y ofrecer una experiencia confiable en cada etapa del proceso documental, sin importar la especialización con la que trabajes.",
+        "link": "Conoce cómo protegemos tu información →"
+    },
+    "cta": {
+        "title": "Descubre cómo DocumentoIQ transforma la operación de tu área legal",
+        "subtitle": "Conoce cómo la especialización para Áreas Legales ayuda a reducir la carga operativa de la revisión documental para que tu equipo pueda dedicar más tiempo al análisis jurídico y a las actividades de mayor valor.",
+        "button": "Solicitar demo",
+        "microcopy": "Conoce cómo DocumentoIQ puede adaptarse a los procesos de tu área legal.",
+        "videoUrl": "https://www.youtube.com/embed/7hdGKURhwgY"
+    }
+}
